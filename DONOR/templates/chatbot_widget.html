@@ -513,7 +513,10 @@
       } = createBotBubble();
 
       try {
-        const csrfToken = getCookie("csrftoken");
+        // The CSRF cookie is HttpOnly (for security), so JavaScript cannot read
+        // it. Use the token from the hidden form field rendered by {% csrf_token %}.
+        const tokenField = document.querySelector("#bc-chat-form [name=csrfmiddlewaretoken]");
+        const csrfToken = tokenField ? tokenField.value : getCookie("csrftoken");
 
         const response = await fetch(STREAM_URL, {
           method: "POST",
