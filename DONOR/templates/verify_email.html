@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block meta_description %}Verify your email address to continue on Blood Connect.{% endblock %}
+
+
+{% block title %}Verify your email — Blood Connect{% endblock %}
+
+{% block content %}
+<main class="form-layout">
+  <div class="form-card">
+    <div class="form-icon">✉️</div>
+    <h1>Verify your email</h1>
+
+    <p class="intro">
+      We sent a {{ otp_length }}-digit code to <strong>{{ masked_email }}</strong>.
+      Enter it below to confirm your email. After that our team checks your hospital
+      document, and you can create blood requests once it is approved.
+      The code is valid for {{ valid_minutes }} minutes.
+    </p>
+
+    <form method="post" autocomplete="off">
+      {% csrf_token %}
+      <div class="form-field">
+        <label for="otp-code">Verification code</label>
+        <input
+          id="otp-code"
+          name="code"
+          type="text"
+          inputmode="numeric"
+          pattern="[0-9]*"
+          maxlength="{{ otp_length }}"
+          autocomplete="one-time-code"
+          placeholder="······"
+          style="letter-spacing:.5em;font-size:1.4rem;text-align:center"
+          required
+          autofocus
+        >
+      </div>
+      <button class="btn btn-primary form-submit" type="submit">Verify email</button>
+    </form>
+
+    <form method="post" style="margin-top:14px">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="resend">
+      <button class="btn" type="submit">Send a new code</button>
+    </form>
+
+    <p class="muted" style="margin-top:14px">
+      Didn't get it? Check your spam folder. Wrong email? Log out and register again with the right address.
+    </p>
+
+    <a class="back-link" href="{% url 'logout' %}">← Log out</a>
+  </div>
+</main>
+{% endblock %}

@@ -1,0 +1,156 @@
+{% extends 'base.html' %}
+{% block meta_description %}Create a new blood request.{% endblock %}
+
+
+{% block title %}New Blood Request — Blood Connect{% endblock %}
+
+{% block content %}
+<main>
+  <div class="shell">
+
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">Verified requester</div>
+        <h1 class="page-title">Create a blood request</h1>
+        <p class="lead">
+          Choose the blood group you need. The best-matching available donors
+          (closest, well rested, reliable) are alerted automatically, and more
+          are added if nobody accepts. You can make several requests at the
+          same time — for example A+ and O+.
+        </p>
+      </div>
+    </div>
+
+    <div class="card soft request-form-card">
+      <form method="post">
+        {% csrf_token %}
+{% if form.errors %}<div class="alert error" role="alert"><span>Please fix the highlighted problems and try again.</span>{{ form.non_field_errors }}</div>{% endif %}
+
+
+        <div class="request-form">
+          {{ form.as_p }}
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">
+            Create Blood Request
+          </button>
+
+          <a
+            class="btn btn-secondary"
+            href="{% url 'requester_requests' requester.id %}"
+          >
+            Back to My Requests
+          </a>
+        </div>
+      </form>
+    </div>
+
+  </div>
+</main>
+
+<style>
+  .request-form-card {
+    max-width: 760px;
+    margin: 32px auto 0;
+    padding: 36px 40px;
+    border-radius: 20px;
+  }
+
+  .request-form p {
+    margin: 0 0 22px;
+  }
+
+  .request-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #302c2d;
+  }
+
+  .request-form input,
+  .request-form select,
+  .request-form textarea {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 10px 13px;
+    border: 1px solid #d9ced0;
+    border-radius: 9px;
+    background: #fff;
+    color: #292526;
+    font: inherit;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .request-form input:focus,
+  .request-form select:focus,
+  .request-form textarea:focus {
+    border-color: #bd1733;
+    box-shadow: 0 0 0 3px rgba(189, 23, 51, 0.10);
+  }
+
+  .request-form input[type="number"] {
+    max-width: 220px;
+  }
+
+  .request-form input[type="datetime-local"] {
+    max-width: 360px;
+  }
+
+  .request-form select {
+    max-width: 260px;
+    cursor: pointer;
+  }
+
+  .request-form ul.errorlist {
+    margin: 6px 0 8px;
+    padding: 0;
+    list-style: none;
+    color: #b42318;
+    font-size: 13px;
+  }
+
+  .form-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 30px;
+    padding-top: 24px;
+    border-top: 1px solid #eee3e5;
+  }
+
+  .form-actions .btn {
+    min-height: 42px;
+    padding: 10px 18px;
+    border-radius: 9px;
+  }
+
+  @media (max-width: 640px) {
+    .request-form-card {
+      margin: 24px 16px 0;
+      padding: 26px 22px;
+    }
+
+    .request-form input,
+    .request-form select,
+    .request-form textarea,
+    .request-form input[type="number"],
+    .request-form input[type="datetime-local"] {
+      max-width: 100%;
+    }
+
+    .form-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .form-actions .btn {
+      width: 100%;
+      text-align: center;
+    }
+  }
+</style>
+{% endblock %}

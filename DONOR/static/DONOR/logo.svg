@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc">
+  <title id="title">Blood Connect logo</title>
+  <desc id="desc">Red blood drop with white heartbeat line and Blood Connect wordmark.</desc>
+
+  <defs>
+    <linearGradient id="drop" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c8102e"/>
+      <stop offset="100%" stop-color="#a60f25"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Blood drop -->
+  <path d="M190 48
+           C190 48 72 180 72 292
+           C72 375 125 430 190 430
+           C255 430 308 375 308 292
+           C308 180 190 48 190 48 Z"
+        fill="url(#drop)"/>
+
+  <!-- Heartbeat -->
+  <path d="M72 300
+           H130
+           L155 300
+           L177 244
+           L203 347
+           L229 278
+           L246 300
+           H308"
+        fill="none"
+        stroke="#ffffff"
+        stroke-width="12"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+
+  <!-- Wordmark -->
+  <text x="365" y="245"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="104"
+        font-weight="700"
+        fill="#171717">Blood</text>
+
+  <text x="365" y="355"
+        font-family="Georgia, 'Times New Roman', serif"
+        font-size="104"
+        font-weight="700"
+        fill="#b3122d">Connect</text>
+
+  <!-- Tagline -->
+  <text x="369" y="415"
+        font-family="Arial, Helvetica, sans-serif"
+        font-size="25"
+        letter-spacing="3"
+        fill="#303030">ONE CONNECTION CAN SAVE A LIFE</text>
+</svg>

@@ -1,0 +1,23 @@
+{% extends 'staff/base.html' %}
+{% block title %}Requester verification{% endblock %}
+{% block content %}
+<h1>Requester verification</h1><p class="sub">Review proof documents, then approve or reject hospitals / requesters.</p>
+<div class="tabs">{% for label, n in tabs %}<a class="{% if status == label %}on{% endif %}" href="?status={{ label }}{% if q %}&q={{ q|urlencode }}{% endif %}">{{ label }}<small>{{ n }}</small></a>{% endfor %}</div>
+<form class="bar" method="get"><input type="hidden" name="status" value="{{ status }}"><input type="search" name="q" value="{{ q }}" placeholder="Search hospital, email, phone, city"><button class="btn" type="submit">Search</button></form>
+{% if page.object_list %}
+<div class="wrap"><table class="tbl"><thead><tr><th>Hospital / requester</th><th>Contact</th><th>Proof</th><th>Registered</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+{% for r in page %}
+<tr>
+  <td><b>{{ r.hospital_name }}</b><small>{{ r.get_requester_type_display }} · {{ r.city }}</small></td>
+  <td>{{ r.email }}{% if r.is_attendant %} <small>{% if r.email_verified %}email verified ✓{% else %}email not verified{% endif %}</small>{% endif %}<small>{{ r.phone|default:'—' }}</small></td>
+  <td>{{ r.get_proof_type_display|default:'—' }}{% if r.proof_document %}<small><a href="{% url 'admin_requester_proof' r.id %}?inline=1" target="_blank">Open proof</a></small>{% endif %}</td>
+  <td>{{ r.created_at|date:'d M Y' }}<small>{{ r.created_at|date:'h:i A' }}</small></td>
+  <td><span class="badge {{ r.verification_status }}">{{ r.verification_status }}</span></td>
+  <td><div class="row">
+    <a class="btn" href="{% url 'staff_requester_detail' r.id %}">Details</a>
+    {% if r.verification_status != 'Approved' %}<form method="post" action="{% url 'staff_requester_approve' r.id %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="btn ok" type="submit">Approve</button></form>{% endif %}
+  </div></td>
+</tr>{% endfor %}</tbody></table></div>
+{% include 'staff/_pager.html' %}
+{% else %}<div class="empty">No requesters found.</div>{% endif %}
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'staff/base.html' %}
+{% block title %}Blood needs{% endblock %}
+{% block content %}
+<h1>Blood needs</h1><p class="sub">Blood requests created by approved hospitals. Cancelling releases any donor who had accepted.</p>
+<div class="tabs">{% for label in tabs %}<a class="{% if status == label %}on{% endif %}" href="?status={{ label }}{% if q %}&q={{ q|urlencode }}{% endif %}">{{ label }}</a>{% endfor %}</div>
+<form class="bar" method="get"><input type="hidden" name="status" value="{{ status }}"><input type="search" name="q" value="{{ q }}" placeholder="Search hospital or patient"><button class="btn" type="submit">Search</button></form>
+{% if page.object_list %}
+<div class="wrap"><table class="tbl"><thead><tr><th>Hospital</th><th>Need</th><th>Needed by</th><th>Donor replies</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+{% for n in page %}
+<tr>
+  <td><b>{{ n.requester.hospital_name }}</b><small>{{ n.requester.city }}{% if n.patient_name %} · patient: {{ n.patient_name }}{% endif %}</small></td>
+  <td><b>{{ n.required_blood_group }}</b> × {{ n.required_units }}<small><span class="badge {{ n.urgency }}">{{ n.urgency }}</span></small></td>
+  <td>{{ n.date_and_time|date:'d M Y' }}<small>{{ n.date_and_time|date:'h:i A' }}</small></td>
+  <td>{{ n.accepted_n }} accepted<small>{{ n.pending_n }} pending</small></td>
+  <td><span class="badge {{ n.status|cut:' '|slice:':5' }}">{{ n.status }}</span></td>
+  <td>{% if n.is_active %}<form method="post" action="{% url 'staff_need_cancel' n.id %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="btn bad" type="submit" onclick="return confirm('Cancel this blood request and release accepted donors?')">Cancel need</button></form>{% else %}—{% endif %}</td>
+</tr>{% endfor %}</tbody></table></div>
+{% include 'staff/_pager.html' %}
+{% else %}<div class="empty">No blood needs in this view.</div>{% endif %}
+{% endblock %}

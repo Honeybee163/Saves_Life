@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Bad request — Blood Connect{% endblock %}
+{% block meta_description %}We could not understand that request. Please go back and try again.{% endblock %}
+{% block content %}
+<main id="main" class="error-page">
+  <div class="error-code" aria-hidden="true">400</div>
+  <h1>Bad request</h1>
+  <p>We could not understand that request. Please go back and try again.</p>
+  <div class="hero-actions" style="justify-content:center">
+    <a class="btn btn-solid" href="{% url 'index' %}">Back to Home</a>
+    <a class="btn btn-outline" href="{% url 'login' %}">Login</a>
+  </div>
+</main>
+{% endblock %}

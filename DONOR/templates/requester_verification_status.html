@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block meta_description %}Check the verification status of your requester account.{% endblock %}
+
+{% load tz %}
+
+{% block title %}Requester verification — Blood Connect{% endblock %}
+
+{% block content %}
+<main class="form-layout">
+  <div class="form-card">
+    <div class="form-icon">🏥</div>
+    <h1>Requester verification</h1>
+
+    {% if blocked_message %}
+    <div class="alert error">{{ blocked_message }}</div>
+    {% endif %}
+
+    {% if requester.needs_email_otp %}
+    <p class="intro">Please verify your email with the code we sent you. An admin also has to approve your hospital document before you can create blood requests.</p>
+    <p><a class="btn btn-primary" href="{% url 'verify_email' %}">Enter verification code</a></p>
+    {% endif %}
+
+    {% if requester.verification_status == 'Pending' %}
+    <p class="intro">
+      Your registration has been submitted successfully and is waiting for admin verification.
+      You will be able to create blood requests after an admin approves your
+      {% if requester.is_attendant %}hospital document{% else %}proof document{% endif %}.
+    </p>
+    {% if requester.is_attendant %}<p><strong>Email:</strong> {% if requester.email_verified %}Verified ✓{% else %}Not verified yet{% endif %}</p>{% endif %}
+    <p><strong>Status:</strong> Pending Verification</p>
+    <p><strong>Hospital:</strong> {{ requester.hospital_name }}, {{ requester.city }}</p>
+    <p><strong>Email:</strong> {{ requester.email }}</p>
+    {% if requester.phone %}<p><strong>Phone:</strong> {{ requester.phone }}</p>{% endif %}
+    {% if requester.proof_type %}<p><strong>Proof type:</strong> {{ requester.get_proof_type_display }}</p>{% endif %}
+    
+
+{% timezone "Asia/Karachi" %}
+<p>
+    <strong>Submitted:</strong>
+    {{ requester.created_at|date:'d M Y, h:i A' }}
+</p>
+{% endtimezone %}
+
+
+    {% elif requester.verification_status == 'Rejected' %}
+    <p class="intro">
+      Your requester registration was not approved. You cannot create blood requests unless a valid application is approved.
+    </p>
+    <p><strong>Status:</strong> Rejected</p>
+    {% if requester.rejection_reason %}
+    <p><strong>Reason:</strong> {{ requester.rejection_reason }}</p>
+    {% endif %}
+    {% endif %}
+
+    <a class="back-link" href="{% url 'index' %}">← Back to Home</a>
+  </div>
+</main>
+{% endblock %}

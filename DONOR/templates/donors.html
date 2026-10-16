@@ -1,0 +1,161 @@
+{% extends 'base.html' %}
+{% block meta_description %}Matching donors for your blood request.{% endblock %}
+
+{% block title %}Find Donors — Blood Connect{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">{% endblock %}
+{% block content %}
+<main>
+  <div class="shell">
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">Blood request #{{ need.id }}</div>
+        <h1 class="page-title">Available {{ need.required_blood_group }} donors</h1>
+        <p class="lead">{{ need.required_units }} unit{{ need.required_units|pluralize }} needed for <strong>{{ requester.hospital_name }}</strong>. Donors are ranked by how close they are, how long since they last donated and how often they said yes before. You can contact multiple donors for this request.</p>
+      </div>
+      <span class="blood-pill">{{ need.required_blood_group }}</span>
+    </div>
+
+    <div class="request-summary">
+      <div class="metric"><span>Blood group</span><strong>{{ need.required_blood_group }}</strong></div>
+      <div class="metric"><span>Units needed</span><strong>{{ need.required_units }}</strong></div>
+      <div class="metric"><span>Urgency</span><strong><span class="urgency-tag {{ need.urgency|lower }}">{{ need.urgency }}</span></strong></div>
+      <div class="metric"><span>Matches</span><strong id="matchCount">{{ donors|length }}</strong></div>
+    </div>
+
+    {% if error %}<div class="alert error">{{ error }}</div>{% endif %}
+
+    {% if not error %}
+    <div class="radius-bar" role="group" aria-label="Distance filter">
+      <span class="radius-label">Show donors within</span>
+      {% for km in radius_options %}
+      <button type="button" class="chip" data-radius="{{ km }}">{{ km }} km</button>
+      {% endfor %}
+      <button type="button" class="chip" data-radius="">Any distance</button>
+    </div>
+    {% endif %}
+
+    <div class="donor-layout">
+      <div id="donorMap" class="map"></div>
+      <div class="donor-list">
+        {% for donor in donors %}
+        <article class="donor-card" data-distance="{{ donor.distance|stringformat:'.2f' }}">
+          <div class="donor-top">
+            <div>
+              <span class="rank-badge">#{{ donor.rank }}</span>
+              <span class="badge available">Available</span>
+              <h3>{{ donor.name }}</h3>
+              <p class="muted">{{ donor.approximate_location }}, {{ donor.city }}</p>
+            </div>
+            <div class="blood-pill">{{ donor.blood_grp }}</div>
+          </div>
+          <div class="donor-meta">
+            <div>Distance<b>{{ donor.distance }} km</b></div>
+            <div>Match score<b class="score">{{ donor.match_score }} / 100</b></div>
+          </div>
+          <details class="score-why">
+            <summary>Why this rank?</summary>
+            <ul>
+              <li>Distance: {{ donor.score_breakdown.distance }} / 40</li>
+              <li>Rested since last donation: {{ donor.score_breakdown.rest }} / 25{% if not donor.last_donation_date %} <span class="muted">(has not donated yet)</span>{% endif %}</li>
+              <li>Said yes to earlier requests: {{ donor.score_breakdown.response }} / 20 <span class="muted">({{ donor.accepted_before }} accepted)</span></li>
+              <li>Donations completed: {{ donor.score_breakdown.experience }} / 15 <span class="muted">({{ donor.donated_before }} done)</span></li>
+            </ul>
+          </details>
+          {% if donor.has_accepted_request %}<span class="badge accepted">Already accepted</span>
+          {% elif donor.has_pending_request %}<span class="badge pending">Request already sent for this need</span>{% endif %}
+          <a class="btn btn-primary" href="{% url 'contact_donor_for_need' donor.id requester.id need.id %}">Contact donor</a>
+        </article>
+        {% empty %}
+        <div class="card empty"><div class="empty-icon">🔎</div><h3>No matching donors found</h3><p>Try again later or create another blood request.</p></div>
+        {% endfor %}
+        <div class="card empty" id="noInRadius" hidden><div class="empty-icon">📍</div><h3>No donors inside this distance</h3><p>Try a bigger radius or choose “Any distance”.</p></div>
+      </div>
+    </div>
+
+    <div style="margin-top:20px">
+      <a class="btn btn-secondary" href="{% url 'requester_requests' requester.id %}">My Requests</a>
+      <a class="btn btn-primary" href="{% url 'new_request' requester.id %}">+ New Blood Request</a>
+    </div>
+  </div>
+</main>
+{% endblock %}
+{% block extra_scripts %}
+{{ map_donors|json_script:'map-donors-data' }}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const donors = JSON.parse(document.getElementById('map-donors-data').textContent);
+const hospital = [{{ hospital_lat|default:'31.5204' }}, {{ hospital_lon|default:'74.3587' }}];
+const initialRadius = {% if selected_radius %}{{ selected_radius }}{% else %}null{% endif %};
+
+const map = L.map('donorMap').setView(hospital, 11);
+L.tileLayer(
+  "{% url 'map_tile' 0 0 0 %}".replace('/0/0/0.png', '/{z}/{x}/{y}.png'),
+  {
+    maxZoom: 20,
+    attribution:
+      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors, ' +
+      '&copy; <a href="https://carto.com/attribution/">CARTO</a>'
+  }
+).addTo(map);
+
+L.marker(hospital).addTo(map).bindPopup('<b>{{ requester.hospital_name|escapejs }}</b><br>Hospital');
+
+const esc = s => String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+const markers = [];
+donors.forEach(d => {
+  if (d.lat && d.lon) {
+    const marker = L.marker([d.lat, d.lon]).bindPopup(
+      '<b>#' + d.rank + ' ' + esc(d.name) + '</b><br>' + esc(d.blood_group) + ' · ' + d.distance + ' km · score ' + d.score
+    );
+    markers.push({ marker, distance: d.distance });
+  }
+});
+
+const cards = Array.from(document.querySelectorAll('.donor-card'));
+const chips = Array.from(document.querySelectorAll('.chip'));
+const countEl = document.getElementById('matchCount');
+const emptyEl = document.getElementById('noInRadius');
+const circleStyle = { color: '#b3132b', weight: 2, fillColor: '#b3132b', fillOpacity: 0.06 };
+let circle = null;
+
+function applyRadius(km) {
+  // 1. donors outside the chosen radius disappear from the list and the map
+  let visible = 0;
+  cards.forEach(card => {
+    const inside = km === null || parseFloat(card.dataset.distance) <= km;
+    card.hidden = !inside;
+    if (inside) visible++;
+  });
+  markers.forEach(m => {
+    const inside = km === null || m.distance <= km;
+    if (inside) m.marker.addTo(map); else map.removeLayer(m.marker);
+  });
+
+  // 2. the circle shows what "within N km" means on the map
+  if (circle) { map.removeLayer(circle); circle = null; }
+  if (km !== null) {
+    circle = L.circle(hospital, Object.assign({ radius: km * 1000 }, circleStyle)).addTo(map);
+    map.fitBounds(circle.getBounds(), { padding: [20, 20] });
+  } else {
+    const points = markers.map(m => m.marker.getLatLng()).concat([L.latLng(hospital)]);
+    if (points.length > 1) map.fitBounds(L.latLngBounds(points), { padding: [30, 30] });
+  }
+
+  // 3. counters, chip highlight, shareable URL
+  countEl.textContent = visible;
+  if (emptyEl) emptyEl.hidden = !(cards.length > 0 && visible === 0);
+  chips.forEach(chip => {
+    const value = chip.dataset.radius === '' ? null : Number(chip.dataset.radius);
+    chip.classList.toggle('active', value === km);
+  });
+  const url = new URL(window.location.href);
+  if (km === null) url.searchParams.delete('radius'); else url.searchParams.set('radius', km);
+  window.history.replaceState(null, '', url);
+}
+
+chips.forEach(chip => chip.addEventListener('click', () => {
+  applyRadius(chip.dataset.radius === '' ? null : Number(chip.dataset.radius));
+}));
+applyRadius(initialRadius);
+</script>
+{% endblock %}

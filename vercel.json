@@ -1,0 +1,31 @@
+{
+  "builds": [
+    {
+      "src": "BLOOD_DONOR/api/index.py",
+      "use": "@vercel/python"
+    },
+    {
+      "src": "build_files.sh",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "staticfiles_build"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "src": "/static/(.*)",
+      "dest": "/static/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "BLOOD_DONOR/api/index.py"
+    }
+  ],
+  "crons": [
+    {
+      "path": "/cron/maintenance/",
+      "schedule": "0 3 * * *"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{% extends 'staff/base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1>Dashboard</h1><p class="sub">What needs your attention right now.</p>
+<div class="cards">
+  <a class="card stat {% if stats.pending_requesters %}hot{% endif %}" href="{% url 'staff_requesters' %}?status=Pending"><span>Requesters to verify</span><b>{{ stats.pending_requesters }}</b></a>
+  <a class="card stat {% if stats.awaiting_donation %}hot{% endif %}" href="{% url 'staff_donor_requests' %}?status=Accepted"><span>Accepted, awaiting requester confirmation</span><b>{{ stats.awaiting_donation }}</b></a>
+  <a class="card stat" href="{% url 'staff_donor_requests' %}?status=Pending"><span>Pending donor replies</span><b>{{ stats.pending_donor_requests }}</b></a>
+  <a class="card stat" href="{% url 'staff_needs' %}"><span>Active blood needs</span><b>{{ stats.active_needs }}</b></a>
+  <a class="card stat" href="{% url 'staff_donors' %}"><span>Donors available now</span><b>{{ stats.available_donors }}<small style="font-size:14px;color:var(--muted)"> / {{ stats.total_donors }}</small></b></a>
+</div>
+<div class="grid2">
+  <div class="card"><h2>Newest requester registrations (pending)</h2>
+    {% for r in recent_pending %}
+      <div class="row" style="justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)">
+        <div><b>{{ r.hospital_name }}</b><small style="display:block;color:var(--muted)">{{ r.city }} · {{ r.created_at|date:'d M, h:i A' }}</small></div>
+        <a class="btn red" href="{% url 'staff_requester_detail' r.id %}">Review</a></div>
+    {% empty %}<p class="sub" style="margin:0">Nothing pending. 🎉</p>{% endfor %}
+  </div>
+  <div class="card"><h2>Accepted by donors (awaiting donation)</h2>
+    {% for b in recent_accepted %}
+      <div class="row" style="justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)">
+        <div><b>{{ b.donor.name }}</b> → {{ b.requester.hospital_name }}<small style="display:block;color:var(--muted)">{{ b.donor.blood_grp }} · {{ b.donor.phone|default:'no phone' }}</small></div>
+        <a class="btn" href="{% url 'staff_donor_requests' %}?status=Accepted">Open</a></div>
+    {% empty %}<p class="sub" style="margin:0">No accepted requests waiting.</p>{% endfor %}
+  </div>
+</div>
+{% endblock %}

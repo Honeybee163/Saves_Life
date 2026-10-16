@@ -1,0 +1,35 @@
+{% extends 'staff/base.html' %}
+{% block title %}{{ requester.hospital_name }}{% endblock %}
+{% block content %}
+<a class="back" href="{% url 'staff_requesters' %}">← All requesters</a>
+<h1>{{ requester.hospital_name }} <span class="badge {{ requester.verification_status }}" style="font-size:13px;vertical-align:middle">{{ requester.verification_status }}</span></h1>
+<p class="sub">Registered {{ requester.created_at|date:'d M Y, h:i A' }}</p>
+<div class="grid2">
+  <div class="card"><h2>Registration details</h2>
+    <dl class="dl"><dt>Type</dt><dd>{{ requester.get_requester_type_display }}</dd>{% if requester.contact_name %}<dt>Contact</dt><dd>{{ requester.contact_name }}</dd>{% endif %}<dt>Hospital</dt><dd>{{ requester.hospital_name }}</dd><dt>City</dt><dd>{{ requester.city }}</dd><dt>Email</dt><dd>{{ requester.email }}{% if requester.is_attendant %} — {% if requester.email_verified %}verified ✓{% else %}<b>not verified yet</b>{% endif %}{% endif %}</dd><dt>Phone</dt><dd>{{ requester.phone|default:'—' }}</dd><dt>Proof type</dt><dd>{{ requester.get_proof_type_display|default:'—' }}</dd>
+    {% if requester.verified_at %}<dt>Approved</dt><dd>{{ requester.verified_at|date:'d M Y, h:i A' }}{% if requester.verified_by %} by {{ requester.verified_by }}{% endif %}</dd>{% endif %}
+    {% if requester.rejected_at %}<dt>Rejected</dt><dd>{{ requester.rejected_at|date:'d M Y, h:i A' }}{% if requester.rejected_by %} by {{ requester.rejected_by }}{% endif %}</dd><dt>Reason</dt><dd>{{ requester.rejection_reason }}</dd>{% endif %}</dl>
+  </div>
+  <div class="card"><h2>Proof document</h2>
+    {% if requester.proof_document %}
+      <div class="row"><a class="btn" href="{% url 'admin_requester_proof' requester.id %}?inline=1" target="_blank">Open in new tab</a><a class="btn" href="{% url 'admin_requester_proof' requester.id %}">Download</a></div>
+      {% if image_proof %}<img class="proof" src="{% url 'admin_requester_proof' requester.id %}?inline=1" alt="Proof document">{% endif %}
+    {% else %}<p class="sub" style="margin:0">No document uploaded.</p>{% endif %}
+  </div>
+</div>
+<div class="grid2" style="margin-top:16px">
+  <div class="card"><h2>Approve</h2>
+    {% if requester.is_approved %}<p class="sub" style="margin:0">Already approved.</p>{% else %}
+    <p class="sub">{% if requester.is_attendant %}Check that the uploaded hospital document is real and matches the hospital named above. {% endif %}The requester will be emailed and can create blood requests.</p>
+    <form method="post" action="{% url 'staff_requester_approve' requester.id %}">{% csrf_token %}<button class="btn ok" type="submit">Approve requester</button></form>{% endif %}
+  </div>
+  <div class="card"><h2>Reject</h2>
+    {% if requester.verification_status == 'Rejected' %}<p class="sub" style="margin:0">Already rejected.</p>{% else %}
+    <form method="post" action="{% url 'staff_requester_reject' requester.id %}" {% if requester.is_approved %}onsubmit="return confirm('This requester is already approved. Reject anyway? Their open blood requests will be cancelled.')"{% endif %}>{% csrf_token %}
+      <textarea name="rejection_reason" placeholder="Reason (required, shown to the requester)" required></textarea>
+      <div style="margin-top:10px"><button class="btn bad" type="submit">Reject requester</button></div></form>{% endif %}
+  </div>
+</div>
+{% if needs %}<div class="card" style="margin-top:16px"><h2>Recent blood needs</h2>
+  {% for n in needs %}<div style="padding:8px 0;border-bottom:1px solid var(--line);font-size:14px"><b>{{ n.required_blood_group }}</b> × {{ n.required_units }} · {{ n.patient_name|default:'—' }} · <span class="badge {{ n.urgency }}">{{ n.urgency }}</span> <span class="badge {{ n.status|cut:' '|slice:':5' }}">{{ n.status }}</span></div>{% endfor %}</div>{% endif %}
+{% endblock %}

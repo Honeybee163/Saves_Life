@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Blood Connect — One Connection Can Save a Life{% endblock %}
+{% block robots %}index, follow{% endblock %}
+{% block content %}
+<main id="main">
+
+  <!-- ===== HERO ===== -->
+  <section class="home-hero">
+    <div class="home-hero-inner">
+      <div class="home-copy">
+        <div class="home-eyebrow"><span></span>Donate blood <i>•</i> Save lives</div>
+        <h1>One Connection<br>Can <em>Save a Life</em></h1>
+        <p>Blood Connect brings donors and people who need blood together with a clean, quick and location-aware experience.</p>
+
+        <div class="hero-actions">
+          {% if registration_role == 'donor' %}
+            <a class="btn btn-solid btn-lg" href="{% url 'donor_dashboard' %}">Open Donor Dashboard &rarr;</a>
+          {% elif registration_role == 'requester' %}
+            <a class="btn btn-solid btn-lg" href="{% url 'requester_requests' requester_id %}">Open My Requests &rarr;</a>
+          {% else %}
+            <a class="btn btn-solid btn-lg" href="{% url 'register_donor' %}">
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2C12 2 5 10 5 15a7 7 0 0 0 14 0c0-5-7-13-7-13z"/></svg>
+              Become a Donor &rarr;
+            </a>
+            <a class="btn btn-outline btn-lg" href="{% url 'register_requester' %}">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2h9l4 4v16H6z"/><path d="M9 13h6M12 10v6"/></svg>
+              Request Blood &rarr;
+            </a>
+          {% endif %}
+        </div>
+
+        <ul class="trust-row">
+          <li><span class="ti"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><div><b>Verified Requests</b><small>Safe &amp; trusted</small></div></li>
+          <li><span class="ti"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><b>Location Aware</b><small>Find nearby donors</small></div></li>
+          <li><span class="ti"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>Quick Support</b><small>Help when it matters</small></div></li>
+        </ul>
+      </div>
+
+      <div class="home-art">
+        <img src="{% static 'DONOR/hero.webp' %}" width="654" height="464" fetchpriority="high"
+             alt="Hands holding a blood drop with a heartbeat line, connected to a blood bag marked A+" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LIVE STATS (real numbers from the database) ===== -->
+  <section class="home-stats" aria-label="Blood Connect in numbers">
+    <div class="stat-item"><span class="si"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c3 0 4.5 1.5 4.5 4.5"/></svg></span><div><b>{{ stats.donors }}</b><small>Registered Donors</small></div></div>
+    <div class="stat-item"><span class="si"><svg viewBox="0 0 24 24" width="30" height="30"><path fill="currentColor" d="M12 2C12 2 5 10 5 15a7 7 0 0 0 14 0c0-5-7-13-7-13z"/></svg></span><div><b>{{ stats.requests }}</b><small>Blood Requests</small></div></div>
+    <div class="stat-item"><span class="si"><svg viewBox="0 0 24 24" width="30" height="30"><path fill="currentColor" d="M12 21s-8-5.3-8-11a5 5 0 0 1 8-3.5A5 5 0 0 1 20 10c0 5.7-8 11-8 11z"/></svg></span><div><b>{{ stats.donations }}</b><small>Donations Completed</small></div></div>
+    <div class="stat-item"><span class="si"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span><div><b>{{ stats.verified }}</b><small>Verified Requesters</small></div></div>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section class="home-how" id="how-it-works">
+    <div class="how-intro">
+      <div class="home-eyebrow"><span></span>How it works</div>
+      <h2>Simple Steps, Big Impact</h2>
+      <p>Getting blood to those in need is easy. Just follow these simple steps and be a part of something bigger.</p>
+    </div>
+    <ol class="how-steps">
+      <li><span class="hs">1</span><b>Register</b><small>Donor or requester creates an account.</small></li>
+      <li><span class="hs">2</span><b>Submit Request</b><small>Fill the form and upload required documents.</small></li>
+      <li><span class="hs">3</span><b>Verification</b><small>Admin reviews and verifies the details.</small></li>
+      <li><span class="hs">4</span><b>Get Connected</b><small>Verified requests are shared with suitable donors.</small></li>
+    </ol>
+  </section>
+
+</main>
+{% endblock %}

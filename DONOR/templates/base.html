@@ -1,0 +1,151 @@
+{% load static %}<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}Blood Connect — One Connection Can Save a Life{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}Blood Connect links blood donors with verified patients, hospitals and blood banks. Register as a donor or request blood quickly, with location-aware matching.{% endblock %}" />
+  <meta name="robots" content="{% block robots %}noindex, nofollow{% endblock %}" />
+  <meta name="theme-color" content="#b3132b" />
+
+  <link rel="icon" href="{% static 'DONOR/favicon.ico' %}" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="{% static 'DONOR/favicon.svg' %}" />
+  <link rel="apple-touch-icon" href="{% static 'DONOR/apple-touch-icon.png' %}" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" />
+  <link rel="stylesheet" href="{% static 'DONOR/app.css' %}" />
+
+  {% block extra_head %}{% endblock %}
+</head>
+
+<body>
+
+  <div class="site">
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- ================= NAVBAR ================= -->
+    <nav class="nav" id="mainNav" aria-label="Main">
+
+      <a class="brand" href="{% url 'index' %}" aria-label="Blood Connect home">
+        <img src="{% static 'DONOR/logo.svg' %}" alt="Blood Connect" class="brand-logo" width="200" height="64" />
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle menu"
+              aria-expanded="false" aria-controls="navLinks">&#9776;</button>
+
+      <div class="nav-links" id="navLinks">
+
+        <a href="{% url 'index' %}" {% if request.resolver_match.url_name == 'index' %}class="active" aria-current="page"{% endif %}>Home</a>
+
+        {% if request.session.donor_id %}
+          <a href="{% url 'donor_dashboard' %}">Donor Dashboard</a>
+          <a href="{% url 'donor_history' %}">My History</a>
+        {% elif request.session.requester_id %}
+          <a href="{% url 'requester_requests' request.session.requester_id %}">My Requests</a>
+        {% else %}
+          <a href="{% url 'index' %}#how-it-works">How it works</a>
+          <a href="{% url 'register_donor' %}">Become a Donor</a>
+          <a href="{% url 'register_requester' %}">Request Blood</a>
+        {% endif %}
+
+        {% if request.user.is_staff %}
+          <a href="{% url 'staff_dashboard' %}">Staff Panel</a>
+        {% endif %}
+
+        <span class="nav-spacer"></span>
+
+        {% if request.session.donor_id or request.session.requester_id %}
+          <form method="post" action="{% url 'logout' %}" class="nav-form">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-outline btn-sm">Logout</button>
+          </form>
+        {% else %}
+          <a class="btn btn-outline btn-sm" href="{% url 'login' %}">Login</a>
+          <a class="btn btn-solid btn-sm" href="{% url 'register_donor' %}">Register</a>
+        {% endif %}
+
+      </div>
+
+    </nav>
+
+
+    <!-- ================= MESSAGES (success / error / warning / info) ================= -->
+    {% if messages %}
+      <div class="alerts" role="region" aria-label="Notifications">
+        {% for message in messages %}
+          <div class="alert {{ message.tags }}" role="{% if message.level >= 30 %}alert{% else %}status{% endif %}">
+            <span>{{ message }}</span>
+            <button type="button" class="alert-close" aria-label="Dismiss message">&times;</button>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+
+    <!-- ================= PAGE CONTENT ================= -->
+    <div class="page-body">
+      {% block content %}{% endblock %}
+    </div>
+
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+      © 2026 Blood Connect · One connection can save a life.
+    </footer>
+
+    {% block extra_scripts %}{% endblock %}
+
+  </div>
+
+
+  <!-- ================= CHATBOT ================= -->
+  {% include "chatbot_widget.html" %}
+
+
+  {% if needs_geocode %}
+  <script>
+    // Saves the map location after the page is already visible.
+    fetch("{% url 'refresh_location' %}", {
+      method: "POST", credentials: "same-origin",
+      headers: {"X-CSRFToken": "{{ csrf_token }}"}
+    }).catch(function () {});
+  </script>
+  {% endif %}
+
+  <script>
+    (function () {
+      var nav = document.getElementById("mainNav");
+      var btn = document.getElementById("navToggle");
+      var links = document.getElementById("navLinks");
+
+      if (nav && btn && links) {
+        var setOpen = function (open) {
+          nav.classList.toggle("open", open);
+          btn.setAttribute("aria-expanded", open ? "true" : "false");
+          btn.innerHTML = open ? "&#10005;" : "&#9776;";
+        };
+        btn.addEventListener("click", function () { setOpen(!nav.classList.contains("open")); });
+        links.addEventListener("click", function (e) {
+          if (e.target.closest("a")) setOpen(false);
+        });
+        document.addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
+        window.addEventListener("resize", function () { if (window.innerWidth > 900) setOpen(false); });
+      }
+
+      // Dismiss buttons + auto-hide for success/info messages
+      document.querySelectorAll(".alert").forEach(function (box) {
+        var close = box.querySelector(".alert-close");
+        if (close) close.addEventListener("click", function () { box.remove(); });
+        if (box.classList.contains("success") || box.classList.contains("info")) {
+          setTimeout(function () { box.remove(); }, 8000);
+        }
+      });
+    })();
+  </script>
+
+</body>
+</html>

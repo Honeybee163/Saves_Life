@@ -1,0 +1,81 @@
+{% extends 'staff/base.html' %}
+{% block title %}Analytics{% endblock %}
+{% block content %}
+<h1>Analytics</h1>
+<p class="sub">How blood requests are doing, by blood group.</p>
+
+<form class="bar" method="get">
+  <select name="range" onchange="this.form.submit()" aria-label="Date range">
+    {% for key, label in ranges %}<option value="{{ key }}" {% if key == selected %}selected{% endif %}>{{ label }}</option>{% endfor %}
+  </select>
+</form>
+
+<div class="cards">
+  <div class="card stat"><span>Blood requests</span><b>{{ cards.total_needs }}</b></div>
+  <div class="card stat"><span>Fulfilled</span><b>{{ cards.fulfilled }}</b></div>
+  <div class="card stat"><span>Fulfilment rate</span><b>{% if cards.fulfillment_rate is not None %}{{ cards.fulfillment_rate }}%{% else %}—{% endif %}</b></div>
+  <div class="card stat {% if cards.expired %}hot{% endif %}"><span>Expired (no donor in time)</span><b>{{ cards.expired }}</b></div>
+  <div class="card stat"><span>Avg donor response</span><b style="font-size:24px">{{ cards.avg_response }}</b></div>
+  <div class="card stat"><span>Avg time to first “yes”</span><b style="font-size:24px">{{ cards.avg_first_accept }}</b></div>
+</div>
+
+{% if cards.total_needs %}
+<div class="grid2" style="margin-bottom:16px">
+  <div class="card"><h2>Requests by blood group</h2><div style="position:relative;height:300px"><canvas id="byGroup" role="img" aria-label="Stacked bar chart of blood requests per blood group by outcome"></canvas></div></div>
+  <div class="card"><h2>How requests ended</h2><div style="position:relative;height:300px"><canvas id="outcomes" role="img" aria-label="Doughnut chart of request outcomes"></canvas></div></div>
+</div>
+<div class="grid2">
+  <div class="card"><h2>Average donor response time (minutes)</h2><div style="position:relative;height:300px"><canvas id="response" role="img" aria-label="Bar chart of average donor response time per blood group"></canvas></div>
+    <p class="sub" style="margin:10px 0 0">Based on {{ cards.responses }} donor repl{{ cards.responses|pluralize:"y,ies" }}. Time from request sent to accept / reject.</p></div>
+  <div class="card"><h2>Requests created per day</h2><div style="position:relative;height:300px"><canvas id="trend" role="img" aria-label="Line chart of blood requests created per day"></canvas></div></div>
+</div>
+{{ data|json_script:"analytics-data" }}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script>
+(function () {
+  if (typeof Chart === 'undefined') {
+    document.querySelectorAll('canvas').forEach(function (c) {
+      c.parentNode.innerHTML = '<p class="sub">Charts could not load (Chart.js is blocked or offline).</p>';
+    });
+    return;
+  }
+  var d = JSON.parse(document.getElementById('analytics-data').textContent);
+  var css = getComputedStyle(document.documentElement);
+  var c = function (n) { return css.getPropertyValue(n).trim(); };
+  var colors = { Fulfilled: c('--ok'), Active: c('--blue'), Expired: c('--warn'), Cancelled: '#a99fa2' };
+  Chart.defaults.font.family = "'DM Sans', Arial, sans-serif";
+  Chart.defaults.maintainAspectRatio = false;
+  var integer = { beginAtZero: true, ticks: { precision: 0 } };
+
+  new Chart(document.getElementById('byGroup'), {
+    type: 'bar',
+    data: { labels: d.labels, datasets: ['Fulfilled', 'Active', 'Expired', 'Cancelled'].map(function (s) {
+      return { label: s, data: d.by_group[s], backgroundColor: colors[s], stack: 'a' };
+    })},
+    options: { scales: { x: { stacked: true }, y: Object.assign({ stacked: true }, integer) }, plugins: { legend: { position: 'bottom' } } }
+  });
+
+  var order = ['Fulfilled', 'Active', 'Expired', 'Cancelled'];
+  new Chart(document.getElementById('outcomes'), {
+    type: 'doughnut',
+    data: { labels: order, datasets: [{ data: order.map(function (s) { return d.status_totals[s]; }), backgroundColor: order.map(function (s) { return colors[s]; }) }] },
+    options: { plugins: { legend: { position: 'bottom' } } }
+  });
+
+  new Chart(document.getElementById('response'), {
+    type: 'bar',
+    data: { labels: d.labels, datasets: [{ label: 'Avg minutes', data: d.response_by_group, backgroundColor: c('--red') }] },
+    options: { scales: { y: { beginAtZero: true } }, plugins: { legend: { display: false } } }
+  });
+
+  new Chart(document.getElementById('trend'), {
+    type: 'line',
+    data: { labels: d.trend.labels, datasets: [{ label: 'Requests', data: d.trend.values, borderColor: c('--red'), backgroundColor: 'rgba(179,19,43,.12)', fill: true, tension: .25, pointRadius: 2 }] },
+    options: { scales: { y: integer, x: { ticks: { maxTicksLimit: 8 } } }, plugins: { legend: { display: false } } }
+  });
+})();
+</script>
+{% else %}
+<div class="empty">No blood requests in this period yet.</div>
+{% endif %}
+{% endblock %}

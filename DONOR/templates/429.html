@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Too many requests — Blood Connect{% endblock %}
+{% block meta_description %}You are doing that too often. Please wait a minute and try again.{% endblock %}
+{% block content %}
+<main id="main" class="error-page">
+  <div class="error-code" aria-hidden="true">429</div>
+  <h1>Too many requests</h1>
+  <p>You are doing that too often. Please wait a minute and try again.</p>
+  <div class="hero-actions" style="justify-content:center">
+    <a class="btn btn-solid" href="{% url 'index' %}">Back to Home</a>
+    <a class="btn btn-outline" href="{% url 'login' %}">Login</a>
+  </div>
+</main>
+{% endblock %}

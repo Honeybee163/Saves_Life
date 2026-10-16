@@ -1,0 +1,251 @@
+
+{% extends 'base.html' %}
+{% block meta_description %}Register your hospital, blood bank, NGO or patient attendant on Blood Connect to request blood from verified, nearby donors.{% endblock %}
+{% block robots %}index, follow{% endblock %}
+
+
+{% block title %}
+Request Blood — Blood Connect
+{% endblock %}
+
+{% block content %}
+
+<main class="form-layout">
+
+  <div class="form-card">
+
+    <div class="form-icon">🏥</div>
+
+    <h1>Register as a requester</h1>
+
+    <p class="intro" id="intro-attendant" hidden>
+      Patient attendants must upload a document from the hospital (admission slip,
+      doctor's blood slip or hospital request letter) and confirm their email with a
+      one-time code. An admin checks the document before you can create blood requests -
+      an email alone is not enough. You will choose the blood group when you make a request.
+    </p>
+    <p class="intro" id="intro-org">
+      Create your hospital / blood bank / NGO account and upload a valid proof
+      document. An admin will verify it before you can create blood requests -
+      you will choose the blood group when you make a request.
+    </p>
+
+    <form method="post" enctype="multipart/form-data">
+
+      {% csrf_token %}
+{% if form.errors %}<div class="alert error" role="alert"><span>Please fix the highlighted problems and try again.</span>{{ form.non_field_errors }}</div>{% endif %}
+
+
+      {% for field in form %}
+
+        {% if field.name == 'password' or field.name == 'confirm_password' %}
+
+          <div class="password-field">
+
+            <label for="{{ field.id_for_label }}">
+              {{ field.label }}
+            </label>
+
+            <div class="password-wrapper">
+
+              <input
+                type="password"
+                name="{{ field.html_name }}"
+                id="{{ field.id_for_label }}"
+                class="password-input"
+                placeholder="{{ field.field.widget.attrs.placeholder }}"
+                {% if field.field.min_length %}
+                  minlength="{{ field.field.min_length }}"
+                {% endif %}
+                required
+              >
+
+              <button
+                type="button"
+                class="password-toggle"
+                onclick="togglePassword('{{ field.id_for_label }}', this)"
+                aria-label="Show password"
+              >
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+       stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/>
+    <circle cx="12" cy="12" r="3"/>
+  </svg>
+              </button>
+
+            </div>
+
+            {% if field.errors %}
+              <div class="field-error">
+                {{ field.errors }}
+              </div>
+            {% endif %}
+
+          </div>
+
+        {% else %}
+
+          <div class="form-field">
+
+            {{ field.label_tag }}
+
+            {{ field }}
+
+            {% if field.errors %}
+              <div class="field-error">
+                {{ field.errors }}
+              </div>
+            {% endif %}
+
+            {% if field.help_text %}
+              <small class="help-text">
+                {{ field.help_text }}
+              </small>
+            {% endif %}
+
+          </div>
+
+        {% endif %}
+
+      {% endfor %}
+
+
+      <button
+        class="btn btn-primary form-submit"
+        type="submit"
+      >
+        <span id="submit-label">Submit for verification</span>
+      </button>
+
+    </form>
+
+
+    <a
+      class="back-link"
+      href="{% url 'index' %}"
+    >
+      ← Back to Home
+    </a>
+
+  </div>
+
+</main>
+
+{% endblock %}
+
+
+{% block extra_scripts %}
+
+<script>
+const EYE_ICON = `
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+       stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/>
+    <circle cx="12" cy="12" r="3"/>
+  </svg>`;
+
+const EYE_OFF_ICON = `
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+       stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M17.94 17.94A10.6 10.6 0 0 1 12 19c-6.4 0-10-7-10-7a18.5 18.5 0 0 1 4.06-5.06"/>
+    <path d="M9.9 5.24A10.4 10.4 0 0 1 12 5c6.4 0 10 7 10 7a18.6 18.6 0 0 1-2.16 3.19"/>
+    <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/>
+    <line x1="2" y1="2" x2="22" y2="22"/>
+  </svg>`;
+
+function togglePassword(fieldId, button) {
+
+  const passwordInput = document.getElementById(fieldId);
+
+  if (!passwordInput) {
+    return;
+  }
+
+  if (passwordInput.type === "password") {
+
+    passwordInput.type = "text";
+
+    button.innerHTML = EYE_OFF_ICON;
+
+    button.setAttribute("aria-label", "Hide password");
+    button.setAttribute("aria-pressed", "true");
+
+  } else {
+
+    passwordInput.type = "password";
+
+    button.innerHTML = EYE_ICON;
+
+    button.setAttribute("aria-label", "Show password");
+    button.setAttribute("aria-pressed", "false");
+
+  }
+
+}
+
+// Requester type: everybody uploads a document. Attendants show a document from
+// the hospital; organisations show a licence / registration / ID.
+(function () {
+  var type = document.getElementById('id_requester_type');
+  if (!type) return;
+  var ATTENDANT_PROOFS = ['hospital_admission', 'doctor_blood_slip', 'hospital_letter'];
+  var proofType = document.getElementById('id_proof_type');
+  var proofDoc = document.getElementById('id_proof_document');
+  var proofTypeLabel = document.querySelector('label[for="id_proof_type"]');
+  var proofDocLabel = document.querySelector('label[for="id_proof_document"]');
+  var hospitalLabel = document.querySelector('label[for="id_hospital_name"]');
+  var contactLabel = document.querySelector('label[for="id_contact_name"]');
+  var hospitalInput = document.getElementById('id_hospital_name');
+  // keep every option so we can rebuild the list when the type changes
+  var allOptions = proofType ? Array.prototype.slice.call(proofType.options).map(function (o) {
+    return { value: o.value, text: o.text };
+  }) : [];
+
+  function fillProofTypes(attendant) {
+    if (!proofType) return;
+    var current = proofType.value;
+    proofType.innerHTML = '';
+    allOptions.forEach(function (o) {
+      var isAttendantDoc = ATTENDANT_PROOFS.indexOf(o.value) !== -1;
+      if (o.value !== '' && isAttendantDoc !== attendant) return;
+      var option = document.createElement('option');
+      option.value = o.value;
+      option.textContent = o.text;
+      if (o.value === current) option.selected = true;
+      proofType.appendChild(option);
+    });
+  }
+
+  function apply() {
+    var attendant = type.value === 'attendant';
+    fillProofTypes(attendant);
+    if (proofType) proofType.required = true;
+    if (proofDoc) proofDoc.required = true;
+    document.getElementById('intro-attendant').hidden = !attendant;
+    document.getElementById('intro-org').hidden = attendant;
+    document.getElementById('submit-label').textContent =
+      attendant ? 'Submit document and send me a code' : 'Submit for verification';
+    if (proofTypeLabel) proofTypeLabel.textContent =
+      attendant ? 'Hospital document type:' : 'Proof / document type:';
+    if (proofDocLabel) proofDocLabel.textContent =
+      attendant ? 'Upload hospital document:' : 'Upload proof document:';
+    if (hospitalLabel) hospitalLabel.textContent =
+      attendant ? 'Hospital where the patient is admitted:' : 'Hospital / blood bank / NGO name:';
+    if (contactLabel) contactLabel.textContent =
+      attendant ? 'Your name:' : 'Contact person (optional):';
+    if (hospitalInput) hospitalInput.placeholder =
+      attendant ? 'e.g. Services Hospital' : 'e.g. Shaukat Khanum Hospital';
+  }
+  type.addEventListener('change', apply);
+  apply();
+})();
+
+// Page load par buttons mein purane emoji ki jagah default eye icon daal do
+document.querySelectorAll('[onclick*="togglePassword"]').forEach(function (button) {
+  button.classList.add("toggle-password");
+  button.innerHTML = EYE_ICON;
+});
+</script>
+
+{% endblock %}
+

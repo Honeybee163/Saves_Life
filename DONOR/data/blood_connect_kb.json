@@ -1,0 +1,951 @@
+{
+  "meta": {
+    "project": "Blood Connect Chatbot Knowledge Base",
+    "version": "1.0",
+    "last_reviewed": "2026-08-21",
+    "language_note": "Answers are written in simple English suitable for Pakistani users; can be paired with Urdu translations in the frontend.",
+    "sources_used": [
+      "World Health Organization (WHO) - Blood safety and availability",
+      "American Red Cross - Blood Donation Eligibility FAQs",
+      "NHS Blood and Transplant - Who can give blood",
+      "Blood Connect - Application Help Center (internal)"
+    ],
+    "total_entries": 97
+  },
+  "categories": [
+    "After Blood Donation",
+    "Before Blood Donation",
+    "Blood Connect Website",
+    "Blood Donation Frequency",
+    "Blood Donation Process",
+    "Blood Group Compatibility",
+    "Donor Eligibility",
+    "Emergency and Safety"
+  ],
+  "entries": [
+    {
+      "id": "Blood Group Compatibility-001",
+      "category": "Blood Group Compatibility",
+      "question": "What are the different blood groups?",
+      "answer": "There are 8 main blood groups based on the ABO and Rh (positive/negative) system: A+, A-, B+, B-, AB+, AB-, O+, and O-. The letter (A, B, AB, O) tells you which antigens are on your red blood cells, and the + or - tells you whether you have the Rh factor.",
+      "safety_note": "",
+      "source": "American Red Cross - Blood Donation Eligibility FAQs",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Blood Group Compatibility-002",
+      "category": "Blood Group Compatibility",
+      "question": "Who is the universal donor?",
+      "answer": "People with O- (O negative) blood are called universal red-cell donors because their red blood cells can generally be given to patients of any blood group in an emergency. This is why O- donors are always in high demand.",
+      "safety_note": "",
+      "source": "American Red Cross - Blood Donation Eligibility FAQs",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Blood Group Compatibility-003",
+      "category": "Blood Group Compatibility",
+      "question": "Who is the universal recipient?",
+      "answer": "People with AB+ (AB positive) blood are called universal recipients for red blood cells, because they can generally receive red cells from any ABO/Rh blood group.",
+      "safety_note": "",
+      "source": "American Red Cross - Blood Donation Eligibility FAQs",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Blood Group Compatibility-004",
+      "category": "Blood Group Compatibility",
+      "question": "Can O- donate to everyone?",
+      "answer": "For red blood cell donation, O- can be given to all 8 blood groups in most emergency situations, which is why it is called the universal red-cell donor type. Final compatibility is always confirmed by cross-matching in the lab before a transfusion.",
+      "safety_note": "Only medical staff can confirm final transfusion compatibility; this is general information, not a transfusion decision.",
+      "source": "American Red Cross - Blood Donation Eligibility FAQs",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Blood Group Compatibility-005",
+      "category": "Blood Group Compatibility",
+      "question": "Who can donate to A+ patients?",
+      "answer": "A+ patients can receive red blood cells from A+, A-, O+, and O- donors.",
+      "safety_note": "",
+      "source": "American Red Cross - Blood Donation Eligibility FAQs",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Blood Group Compatibility-006",
+      "category": "Blood Group Compatibility",
+      "question": "Who can donate to A- patients?",
+      "answer": "A- patients can receive red blood cells from A- and O- donors only.",
+      "safety_note": "",
+      "source": "American Red Cross - Blood Donation Eligibility FAQs",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Blood Group Compatibility-007",
+      "category": "Blood Group Compatibility",
+      "question": "Who can donate to B+ patients?",
+      "answer": "B+ patients can receive red blood cells from B+, B-, O+, and O- donors.",
+      "safety_note": "",
+      "source": "American Red Cross - Blood Donation Eligibility FAQs",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Blood Group Compatibility-008",
+      "category": "Blood Group Compatibility",
+      "question": "Who can donate to B- patients?",
+      "answer": "B- patients can receive red blood cells from B- and O- donors only.",
+      "safety_note": "",
+      "source": "American Red Cross - Blood Donation Eligibility FAQs",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Blood Group Compatibility-009",
+      "category": "Blood Group Compatibility",
+      "question": "Who can donate to AB+ patients?",
+      "answer": "AB+ patients can receive red blood cells from any blood group (A+, A-, B+, B-, AB+, AB-, O+, O-), which is why AB+ is called the universal recipient.",
+      "safety_note": "",
+      "source": "American Red Cross - Blood Donation Eligibility FAQs",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Blood Group Compatibility-010",
+      "category": "Blood Group Compatibility",
+      "question": "Who can donate to AB- patients?",
+      "answer": "AB- patients can receive red blood cells from A-, B-, AB-, and O- donors (any negative group).",
+      "safety_note": "",
+      "source": "American Red Cross - Blood Donation Eligibility FAQs",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Blood Group Compatibility-011",
+      "category": "Blood Group Compatibility",
+      "question": "Who can O+ blood be given to?",
+      "answer": "O+ red blood cells can be given to O+, A+, B+, and AB+ patients. O+ cannot be given to Rh-negative (any '-') patients.",
+      "safety_note": "",
+      "source": "American Red Cross - Blood Donation Eligibility FAQs",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Blood Group Compatibility-012",
+      "category": "Blood Group Compatibility",
+      "question": "Is plasma compatibility the same as red blood cell compatibility?",
+      "answer": "No. Plasma compatibility works in the opposite direction to red blood cell compatibility. AB plasma is the universal plasma donor type (can be given to any group), while O plasma can only be given to O patients. Whole blood donation matching mainly follows the red-cell rules described above; plasma donation follows its own separate matching rules used by the collection centre.",
+      "safety_note": "Plasma-specific matching is handled by trained lab staff at the donation centre, not by this chatbot.",
+      "source": "World Health Organization (WHO) - Blood safety and availability",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Blood Group Compatibility-013",
+      "category": "Blood Group Compatibility",
+      "question": "What does Rh factor mean?",
+      "answer": "Rh factor is a protein that may or may not be present on the surface of red blood cells. If it is present, you are 'Rh positive' (+); if absent, you are 'Rh negative' (-). It matters for pregnancy and for safe blood transfusions.",
+      "safety_note": "",
+      "source": "NHS Blood and Transplant - Who can give blood",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Blood Group Compatibility-014",
+      "category": "Blood Group Compatibility",
+      "question": "How do I find out my blood group?",
+      "answer": "Your blood group is usually determined through a simple blood test at a hospital, lab, or blood donation centre. If you have donated blood before, your blood group is often mentioned on your donor card or in your Blood Connect profile once it has been recorded.",
+      "safety_note": "",
+      "source": "Blood Connect - Application Help Center (internal)",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Blood Group Compatibility-015",
+      "category": "Blood Group Compatibility",
+      "question": "Which blood group is the rarest?",
+      "answer": "AB- (AB negative) is generally the rarest blood group in most populations, while O+ is usually the most common. Exact percentages vary by country and ethnicity.",
+      "safety_note": "",
+      "source": "American Red Cross - Blood Donation Eligibility FAQs",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Blood Donation Frequency-016",
+      "category": "Blood Donation Frequency",
+      "question": "How often can I donate whole blood?",
+      "answer": "Most healthy adults can donate whole blood roughly every 12 weeks (about 3 months), which gives your body enough time to replace the red blood cells that were donated. Exact intervals can vary slightly by country and by your local blood centre's policy.",
+      "safety_note": "",
+      "source": "World Health Organization (WHO) - Blood safety and availability",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Blood Donation Frequency-017",
+      "category": "Blood Donation Frequency",
+      "question": "I donated blood today. When can I donate again?",
+      "answer": "After a whole blood donation, most guidelines recommend waiting at least 12 weeks (about 3 months) before donating whole blood again, to allow your hemoglobin and iron levels to recover.",
+      "safety_note": "The exact next-eligible date will be confirmed by the donation centre's medical staff based on your health check.",
+      "source": "World Health Organization (WHO) - Blood safety and availability",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Blood Donation Frequency-018",
+      "category": "Blood Donation Frequency",
+      "question": "How often can I donate platelets?",
+      "answer": "Platelet donation can usually be done more frequently than whole blood, sometimes as often as every 7 days, up to a certain number of times per year, because platelets regenerate faster. The exact limit is set by the donation centre and depends on your health screening.",
+      "safety_note": "",
+      "source": "American Red Cross - Blood Donation Eligibility FAQs",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Blood Donation Frequency-019",
+      "category": "Blood Donation Frequency",
+      "question": "How often can I donate plasma?",
+      "answer": "Plasma can typically be donated more frequently than whole blood, often every 2-4 weeks depending on local regulations, since plasma also replenishes relatively quickly. The donation centre will confirm the exact interval allowed in your area.",
+      "safety_note": "",
+      "source": "American Red Cross - Blood Donation Eligibility FAQs",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Blood Donation Frequency-020",
+      "category": "Blood Donation Frequency",
+      "question": "How many times can I donate blood in a year?",
+      "answer": "Whole blood donors can typically donate about 3-4 times a year if they donate every 12 weeks and remain eligible each time. Platelet and plasma donors may be able to donate more often, subject to local limits and a full health check each time.",
+      "safety_note": "",
+      "source": "World Health Organization (WHO) - Blood safety and availability",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Blood Donation Frequency-021",
+      "category": "Blood Donation Frequency",
+      "question": "Does donating blood weaken my body permanently?",
+      "answer": "No. A healthy body replaces the fluid lost within 24-48 hours and the red blood cells within a few weeks. Donating at the recommended intervals (e.g., every 12 weeks for whole blood) is considered safe for healthy donors.",
+      "safety_note": "",
+      "source": "World Health Organization (WHO) - Blood safety and availability",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Blood Donation Frequency-022",
+      "category": "Blood Donation Frequency",
+      "question": "Can I donate blood and platelets in the same month?",
+      "answer": "This depends on how recently you donated each type and the specific rules of your local blood centre, since both draw on your body's resources differently. Please check with the donation centre's medical staff for a personal answer.",
+      "safety_note": "Final scheduling between different donation types must be confirmed by the blood centre's medical screening team.",
+      "source": "American Red Cross - Blood Donation Eligibility FAQs",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Blood Donation Frequency-023",
+      "category": "Blood Donation Frequency",
+      "question": "Why is there a waiting period between donations?",
+      "answer": "The waiting period allows your body to fully replace the blood cells and iron that were removed during donation, which protects your health and ensures the next donation is safe for you.",
+      "safety_note": "",
+      "source": "World Health Organization (WHO) - Blood safety and availability",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Donor Eligibility-024",
+      "category": "Donor Eligibility",
+      "question": "What is the minimum age to donate blood?",
+      "answer": "In most countries the minimum age to donate blood is 17 or 18 years old, though some places allow 16-17 year olds to donate with parental consent. Exact age rules depend on local law and the donation centre's policy.",
+      "safety_note": "Please confirm the exact minimum age with your local blood donation centre, as it varies by region.",
+      "source": "American Red Cross - Blood Donation Eligibility FAQs",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Donor Eligibility-025",
+      "category": "Donor Eligibility",
+      "question": "Is there a maximum age for blood donation?",
+      "answer": "Many blood centres do not have a strict upper age limit as long as the donor is healthy and meets other eligibility criteria, though some places set an upper limit (often around 65-70 for first-time donors). The centre's medical staff will confirm this during screening.",
+      "safety_note": "",
+      "source": "NHS Blood and Transplant - Who can give blood",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Donor Eligibility-026",
+      "category": "Donor Eligibility",
+      "question": "What is the minimum weight required to donate blood?",
+      "answer": "Most guidelines require a minimum weight of about 50 kg (110 lbs) to donate whole blood safely, so that the amount collected is a safe proportion of the donor's total blood volume.",
+      "safety_note": "",
+      "source": "American Red Cross - Blood Donation Eligibility FAQs",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Donor Eligibility-027",
+      "category": "Donor Eligibility",
+      "question": "Do I need to be in perfect health to donate blood?",
+      "answer": "You don't need to be in 'perfect' health, but you should generally feel well on the day of donation, be free of active infections or fever, and meet basic health requirements such as normal blood pressure, pulse, and hemoglobin levels. A short health screening is done before every donation.",
+      "safety_note": "Final eligibility is always decided by the medical staff at the donation centre on the day of donation.",
+      "source": "World Health Organization (WHO) - Blood safety and availability",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Donor Eligibility-028",
+      "category": "Donor Eligibility",
+      "question": "Can I donate blood if I have a fever?",
+      "answer": "No, you should not donate blood while you have a fever or feel unwell. Most centres ask you to wait until you have fully recovered and been symptom-free for a period of time (often at least 48-72 hours) before donating.",
+      "safety_note": "If you currently have a fever or feel seriously unwell, please consult a doctor rather than relying on this chatbot.",
+      "source": "NHS Blood and Transplant - Who can give blood",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Donor Eligibility-029",
+      "category": "Donor Eligibility",
+      "question": "Can I donate blood while taking medicines?",
+      "answer": "It depends on the medicine. Many common medicines (like paracetamol or routine vitamins) do not stop you from donating, but some medications require a waiting period or make donation unsafe. Please tell the donation centre staff about all medicines you are taking so they can check for you.",
+      "safety_note": "This chatbot cannot approve specific medicines. A trained screener must review your medication list before you donate.",
+      "source": "NHS Blood and Transplant - Who can give blood",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Donor Eligibility-030",
+      "category": "Donor Eligibility",
+      "question": "Can I donate blood if I recently took antibiotics?",
+      "answer": "Usually you need to complete your antibiotic course and be free of the infection being treated (often waiting about 48 hours to 2 weeks after your last dose, depending on the type of infection and antibiotic) before donating. The exact waiting time depends on the reason antibiotics were prescribed.",
+      "safety_note": "Please confirm your specific waiting period with the donation centre's medical staff, since antibiotic rules vary.",
+      "source": "NHS Blood and Transplant - Who can give blood",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Donor Eligibility-031",
+      "category": "Donor Eligibility",
+      "question": "Can a diabetic person donate blood?",
+      "answer": "People with well-controlled diabetes (managed by diet, tablets, or in some cases insulin) can often donate blood, but this depends on local guidelines and how well the condition is controlled. A medical screener will check this at the time of donation.",
+      "safety_note": "This is general information only; the final decision depends on individual health assessment by medical staff.",
+      "source": "NHS Blood and Transplant - Who can give blood",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Donor Eligibility-032",
+      "category": "Donor Eligibility",
+      "question": "Can I donate blood if I have high or low blood pressure?",
+      "answer": "Donors are usually required to have blood pressure within a safe range at the time of donation. Very high or very low blood pressure on the day may mean you are asked to wait. The screening team will measure your blood pressure before every donation to confirm.",
+      "safety_note": "",
+      "source": "NHS Blood and Transplant - Who can give blood",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Donor Eligibility-033",
+      "category": "Donor Eligibility",
+      "question": "Can I donate blood if I have anemia or low hemoglobin?",
+      "answer": "No, low hemoglobin (a sign of anemia) is one of the most common reasons people are temporarily deferred from donating, because donation would lower it further. Your hemoglobin level is checked with a quick finger-prick test before every donation.",
+      "safety_note": "If you are frequently told your hemoglobin is low, please see a doctor to check for underlying anemia.",
+      "source": "World Health Organization (WHO) - Blood safety and availability",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Donor Eligibility-034",
+      "category": "Donor Eligibility",
+      "question": "Can pregnant women donate blood?",
+      "answer": "No, pregnant women should not donate blood. Most guidelines also recommend waiting a period after delivery (commonly around 6 months) before donating again.",
+      "safety_note": "Please consult your doctor regarding blood donation timing during and after pregnancy.",
+      "source": "NHS Blood and Transplant - Who can give blood",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Donor Eligibility-035",
+      "category": "Donor Eligibility",
+      "question": "Can breastfeeding mothers donate blood?",
+      "answer": "Many guidelines advise breastfeeding mothers to wait until after they have stopped breastfeeding, or at least until several months after delivery, before donating, to protect both mother and baby. Rules vary by region.",
+      "safety_note": "Please check with your doctor or the donation centre before donating while breastfeeding.",
+      "source": "NHS Blood and Transplant - Who can give blood",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Donor Eligibility-036",
+      "category": "Donor Eligibility",
+      "question": "Can I donate blood after surgery?",
+      "answer": "You usually need to wait until you have fully recovered from surgery, which can range from a few weeks to several months depending on the type of surgery. The donation centre will ask about recent surgeries during screening.",
+      "safety_note": "The exact waiting period depends on your specific surgery; please confirm with your surgeon or the donation centre.",
+      "source": "NHS Blood and Transplant - Who can give blood",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Donor Eligibility-037",
+      "category": "Donor Eligibility",
+      "question": "Can I donate blood if I have a tattoo or piercing?",
+      "answer": "Many blood centres require a waiting period (commonly around 3-6 months) after getting a tattoo or piercing, especially if it was not done in a licensed, sterile facility, due to infection risk. This helps ensure any possible infections would show up in screening tests.",
+      "safety_note": "",
+      "source": "NHS Blood and Transplant - Who can give blood",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Donor Eligibility-038",
+      "category": "Donor Eligibility",
+      "question": "Can I donate blood after a dental procedure?",
+      "answer": "Minor dental cleaning often only requires a short wait (such as 24 hours), while more invasive dental work like extractions or root canals may require a longer wait (often around 1-2 weeks). Please mention any recent dental work during screening.",
+      "safety_note": "",
+      "source": "NHS Blood and Transplant - Who can give blood",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Donor Eligibility-039",
+      "category": "Donor Eligibility",
+      "question": "Can I donate blood if I have a cold or cough?",
+      "answer": "It's best to wait until you are fully recovered and feeling well before donating, since active respiratory infections can temporarily disqualify you and donating while unwell isn't advisable for your own health.",
+      "safety_note": "",
+      "source": "NHS Blood and Transplant - Who can give blood",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Donor Eligibility-040",
+      "category": "Donor Eligibility",
+      "question": "Can I donate blood if I smoke?",
+      "answer": "Smokers can generally donate blood as long as they meet other eligibility requirements, but it's recommended to avoid smoking for at least an hour before and after donation.",
+      "safety_note": "",
+      "source": "American Red Cross - Blood Donation Eligibility FAQs",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Donor Eligibility-041",
+      "category": "Donor Eligibility",
+      "question": "Can I donate blood if I drink alcohol?",
+      "answer": "You should avoid donating blood if you are currently intoxicated. Most guidelines recommend avoiding alcohol for at least 24 hours before donating and staying well hydrated instead.",
+      "safety_note": "",
+      "source": "American Red Cross - Blood Donation Eligibility FAQs",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Donor Eligibility-042",
+      "category": "Donor Eligibility",
+      "question": "Can I donate blood if I have a chronic illness?",
+      "answer": "It depends on the specific condition and how well it is controlled. Some chronic conditions (like well-managed thyroid issues) don't prevent donation, while others may. The donation centre's medical staff will assess this individually.",
+      "safety_note": "This chatbot cannot evaluate individual medical conditions. Please discuss your specific condition with the donation centre or your doctor.",
+      "source": "NHS Blood and Transplant - Who can give blood",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Donor Eligibility-043",
+      "category": "Donor Eligibility",
+      "question": "Can I donate blood if I have travelled abroad recently?",
+      "answer": "Recent travel to certain regions with malaria or other region-specific diseases can lead to a temporary deferral period, which varies depending on the country visited. Please mention your travel history during screening.",
+      "safety_note": "",
+      "source": "World Health Organization (WHO) - Blood safety and availability",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Donor Eligibility-044",
+      "category": "Donor Eligibility",
+      "question": "Who should NOT donate blood at all?",
+      "answer": "People with certain chronic infections, some cancers, unstable heart conditions, and a few other specific medical situations may be permanently or long-term deferred from donating. This is decided case-by-case by medical staff, not by this chatbot, to protect both the donor and the patient receiving the blood.",
+      "safety_note": "This chatbot cannot make a final eligibility decision. Please visit a donation centre for a full, confidential health screening.",
+      "source": "World Health Organization (WHO) - Blood safety and availability",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Before Blood Donation-045",
+      "category": "Before Blood Donation",
+      "question": "What should I eat before donating blood?",
+      "answer": "Eat a healthy, iron-rich meal a few hours before donating - foods like eggs, leafy greens, meat, beans, or fortified cereal are good choices. Avoid donating on a completely empty stomach.",
+      "safety_note": "",
+      "source": "American Red Cross - Blood Donation Eligibility FAQs",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Before Blood Donation-046",
+      "category": "Before Blood Donation",
+      "question": "Should I drink water before donating blood?",
+      "answer": "Yes, drink plenty of water in the hours before donating (an extra glass or two beyond your normal intake is often recommended). Good hydration helps your body handle the fluid loss and lowers the chance of feeling dizzy afterward.",
+      "safety_note": "",
+      "source": "American Red Cross - Blood Donation Eligibility FAQs",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Before Blood Donation-047",
+      "category": "Before Blood Donation",
+      "question": "Can I exercise before donating blood?",
+      "answer": "Light activity is fine, but avoid intense exercise or heavy workouts right before donating, since this can affect your blood pressure and how you feel during donation.",
+      "safety_note": "",
+      "source": "American Red Cross - Blood Donation Eligibility FAQs",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Before Blood Donation-048",
+      "category": "Before Blood Donation",
+      "question": "What should I avoid before donating blood?",
+      "answer": "Avoid donating on an empty stomach, avoid fatty foods right before donation, avoid alcohol for at least 24 hours before, and avoid smoking for about an hour before your appointment.",
+      "safety_note": "",
+      "source": "American Red Cross - Blood Donation Eligibility FAQs",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Before Blood Donation-049",
+      "category": "Before Blood Donation",
+      "question": "Should I sleep well before donating blood?",
+      "answer": "Yes, getting a good night's sleep (at least 6-8 hours) before donating helps you feel your best and reduces the chance of feeling lightheaded during or after donation.",
+      "safety_note": "",
+      "source": "American Red Cross - Blood Donation Eligibility FAQs",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Before Blood Donation-050",
+      "category": "Before Blood Donation",
+      "question": "What should first-time donors know before donating?",
+      "answer": "First-time donors should know the process is generally quick (the actual blood draw takes about 8-10 minutes), mildly uncomfortable at most (like a brief pinch), and supervised by trained staff throughout. Eating well, staying hydrated, and telling staff about any nervousness can help make the experience easier.",
+      "safety_note": "",
+      "source": "American Red Cross - Blood Donation Eligibility FAQs",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Before Blood Donation-051",
+      "category": "Before Blood Donation",
+      "question": "What documents do I need to bring to donate blood?",
+      "answer": "You'll typically need a valid government-issued ID (like a CNIC in Pakistan) to confirm your identity and age. Some centres may also ask for previous donor cards if you have donated before.",
+      "safety_note": "",
+      "source": "Blood Connect - Application Help Center (internal)",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Before Blood Donation-052",
+      "category": "Before Blood Donation",
+      "question": "Can I donate blood if I am feeling nervous or anxious?",
+      "answer": "Yes, feeling nervous, especially as a first-time donor, is completely normal. Let the staff know - they are trained to help you relax and can talk you through each step of the process.",
+      "safety_note": "",
+      "source": "American Red Cross - Blood Donation Eligibility FAQs",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "After Blood Donation-053",
+      "category": "After Blood Donation",
+      "question": "What should I eat after donating blood?",
+      "answer": "Eat iron-rich foods like meat, beans, leafy greens, or fortified cereals over the next day or two to help replenish what was donated. A snack is usually offered right after donation at the centre too.",
+      "safety_note": "",
+      "source": "American Red Cross - Blood Donation Eligibility FAQs",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "After Blood Donation-054",
+      "category": "After Blood Donation",
+      "question": "What should I drink after donating blood?",
+      "answer": "Drink extra fluids - water and juice are good choices - for the next 24-48 hours to help your body replace the fluid volume that was donated.",
+      "safety_note": "",
+      "source": "American Red Cross - Blood Donation Eligibility FAQs",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "After Blood Donation-055",
+      "category": "After Blood Donation",
+      "question": "How long should I rest after donating blood?",
+      "answer": "Most centres ask you to sit and rest for about 10-15 minutes right after donating, with a light snack and drink, before you leave. For the rest of the day, avoid strenuous activity.",
+      "safety_note": "",
+      "source": "American Red Cross - Blood Donation Eligibility FAQs",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "After Blood Donation-056",
+      "category": "After Blood Donation",
+      "question": "Can I exercise after donating blood?",
+      "answer": "It's best to avoid strenuous exercise or heavy lifting for about 24 hours after donating, to give your body time to stabilize and reduce the risk of dizziness or bruising at the needle site.",
+      "safety_note": "",
+      "source": "American Red Cross - Blood Donation Eligibility FAQs",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "After Blood Donation-057",
+      "category": "After Blood Donation",
+      "question": "Can I drive after donating blood?",
+      "answer": "Most people can drive normally after resting at the centre for the recommended time. However, if you feel dizzy, lightheaded, or unwell, wait until you feel completely normal before driving.",
+      "safety_note": "If you feel unwell after donating, do not drive - ask the centre staff for help first.",
+      "source": "American Red Cross - Blood Donation Eligibility FAQs",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "After Blood Donation-058",
+      "category": "After Blood Donation",
+      "question": "Why do I feel dizzy after donating blood?",
+      "answer": "Mild dizziness or lightheadedness can happen because your body has temporarily lost some blood volume. It's usually short-lived and improves with rest, fluids, and a snack. Sitting or lying down until it passes usually helps.",
+      "safety_note": "If dizziness is severe, doesn't improve with rest, or you feel like fainting, tell the centre staff immediately or seek medical attention.",
+      "source": "American Red Cross - Blood Donation Eligibility FAQs",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "After Blood Donation-059",
+      "category": "After Blood Donation",
+      "question": "Is bruising normal after donating blood?",
+      "answer": "Yes, mild bruising or a small bump at the needle site is fairly common and usually harmless. Applying a cold pack to the area during the first few hours can help reduce swelling.",
+      "safety_note": "If bruising is severe, very painful, or keeps growing, please contact the donation centre or see a doctor.",
+      "source": "American Red Cross - Blood Donation Eligibility FAQs",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "After Blood Donation-060",
+      "category": "After Blood Donation",
+      "question": "What should I do if the needle site keeps bleeding?",
+      "answer": "If you notice bleeding after removing the bandage, apply firm pressure to the spot with a clean cloth or gauze and raise your arm for a few minutes until it stops.",
+      "safety_note": "If bleeding does not stop after several minutes of firm pressure, seek medical attention right away.",
+      "source": "American Red Cross - Blood Donation Eligibility FAQs",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "After Blood Donation-061",
+      "category": "After Blood Donation",
+      "question": "How long until I feel normal after donating blood?",
+      "answer": "Most donors feel completely normal within a day. Your body replaces the fluid lost within 24-48 hours, though it can take a few weeks to fully replace the red blood cells - this is why there's a waiting period before your next donation.",
+      "safety_note": "",
+      "source": "World Health Organization (WHO) - Blood safety and availability",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "After Blood Donation-062",
+      "category": "After Blood Donation",
+      "question": "What symptoms after donation need medical attention?",
+      "answer": "Seek medical attention if you experience symptoms such as fainting that doesn't quickly resolve, prolonged or heavy bleeding from the needle site, severe or worsening pain, signs of infection at the site (increasing redness, warmth, or pus), or any symptom that feels serious or doesn't improve with rest.",
+      "safety_note": "These symptoms may need urgent medical care. Please contact a doctor, hospital, or emergency services rather than waiting for a chatbot response.",
+      "source": "American Red Cross - Blood Donation Eligibility FAQs",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Blood Donation Process-063",
+      "category": "Blood Donation Process",
+      "question": "What happens during a blood donation?",
+      "answer": "First you'll complete a short health questionnaire and screening (including a finger-prick hemoglobin check and blood pressure check). Then a trained phlebotomist cleans your arm and inserts a sterile, single-use needle to collect blood into a bag. Afterward you rest briefly and have a snack.",
+      "safety_note": "",
+      "source": "American Red Cross - Blood Donation Eligibility FAQs",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Blood Donation Process-064",
+      "category": "Blood Donation Process",
+      "question": "How long does blood donation take?",
+      "answer": "The whole visit, including registration, screening, donation, and rest, usually takes about 45 minutes to an hour. The actual blood collection itself typically takes only about 8-10 minutes.",
+      "safety_note": "",
+      "source": "American Red Cross - Blood Donation Eligibility FAQs",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Blood Donation Process-065",
+      "category": "Blood Donation Process",
+      "question": "Is blood donation painful?",
+      "answer": "Most donors feel only a brief pinch when the needle is inserted, similar to a routine blood test, and then little to no discomfort during the donation itself.",
+      "safety_note": "",
+      "source": "American Red Cross - Blood Donation Eligibility FAQs",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Blood Donation Process-066",
+      "category": "Blood Donation Process",
+      "question": "How much blood is collected during donation?",
+      "answer": "A standard whole blood donation collects about 350-470 ml (roughly one pint), which is a small percentage of the total blood in an adult's body (adults typically have about 4.5-5.5 litres of blood).",
+      "safety_note": "",
+      "source": "World Health Organization (WHO) - Blood safety and availability",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Blood Donation Process-067",
+      "category": "Blood Donation Process",
+      "question": "Is the donation equipment safe and sterile?",
+      "answer": "Yes, reputable blood donation centres use sterile, single-use equipment (needles and collection bags) for every donor, which is then safely discarded after use. There is no risk of catching an infection from donating blood through properly sterile equipment.",
+      "safety_note": "",
+      "source": "World Health Organization (WHO) - Blood safety and availability",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Blood Donation Process-068",
+      "category": "Blood Donation Process",
+      "question": "What happens to my blood after I donate it?",
+      "answer": "After donation, your blood is typically tested, processed, and sometimes separated into components (red cells, plasma, platelets) before being stored and sent to hospitals where it is used for patients who need transfusions.",
+      "safety_note": "",
+      "source": "World Health Organization (WHO) - Blood safety and availability",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Blood Donation Process-069",
+      "category": "Blood Donation Process",
+      "question": "Can one blood donation help more than one patient?",
+      "answer": "Yes. Because whole blood can be separated into components like red blood cells, plasma, and platelets, a single donation can potentially help multiple patients with different needs.",
+      "safety_note": "",
+      "source": "World Health Organization (WHO) - Blood safety and availability",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Blood Donation Process-070",
+      "category": "Blood Donation Process",
+      "question": "Will my blood be tested for diseases?",
+      "answer": "Yes, donated blood is routinely screened for a number of infectious diseases (such as HIV, hepatitis B and C, and others depending on local protocols) before it is used, to keep both donors and recipients safe.",
+      "safety_note": "",
+      "source": "World Health Organization (WHO) - Blood safety and availability",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Blood Connect Website-071",
+      "category": "Blood Connect Website",
+      "question": "How do I register as a donor on Blood Connect?",
+      "answer": "Go to the homepage and click 'Register as Donor' (or a similar button in the navigation menu), then fill in your details such as name, blood group, contact information, and approximate location. Once submitted, you'll be registered in the donor list.",
+      "safety_note": "",
+      "source": "Blood Connect - Application Help Center (internal)",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Blood Connect Website-072",
+      "category": "Blood Connect Website",
+      "question": "How do I register as a requester or hospital?",
+      "answer": "On the homepage, choose 'Request Blood' to register as a requester. Enter your email, phone number, hospital name, city, a proof document type and the proof document itself, then set a password. An admin reviews your proof, and once you are approved you can create blood requests whenever you need to find donors.",
+      "safety_note": "",
+      "source": "Blood Connect - Application Help Center (internal)",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Blood Connect Website-073",
+      "category": "Blood Connect Website",
+      "question": "How do I create a blood request?",
+      "answer": "Once an admin has approved your requester account, go to your dashboard and click 'New Blood Request'. Choose the blood group needed along with the units, urgency and date/time, then submit. Blood Connect automatically sends the request to every matching donor who is currently available.",
+      "safety_note": "",
+      "source": "Blood Connect - Application Help Center (internal)",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Blood Connect Website-074",
+      "category": "Blood Connect Website",
+      "question": "Can I create more than one blood request?",
+      "answer": "Yes. Blood Connect supports multiple requests, so you can create another blood request from your requester dashboard whenever a new need arises, even while an earlier request is still open.",
+      "safety_note": "",
+      "source": "Blood Connect - Application Help Center (internal)",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Blood Connect Website-075",
+      "category": "Blood Connect Website",
+      "question": "How does donor matching work on Blood Connect?",
+      "answer": "When you create a request, Blood Connect looks at donors with a compatible blood group who are marked available, and ranks them based on factors like blood group compatibility and how close their approximate location is to your request.",
+      "safety_note": "",
+      "source": "Blood Connect - Application Help Center (internal)",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Blood Connect Website-076",
+      "category": "Blood Connect Website",
+      "question": "How does location or distance affect donor matching?",
+      "answer": "Blood Connect uses each donor's approximate location and the request's location to estimate distance, and generally prioritizes closer, compatible donors so that donation can happen faster and more conveniently.",
+      "safety_note": "",
+      "source": "Blood Connect - Application Help Center (internal)",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Blood Connect Website-077",
+      "category": "Blood Connect Website",
+      "question": "What does the 'match score' mean?",
+      "answer": "The match score is a number Blood Connect calculates to help you compare potential donors for your request - it generally reflects a combination of blood group compatibility and proximity/location, with a higher score indicating a stronger match.",
+      "safety_note": "",
+      "source": "Blood Connect - Application Help Center (internal)",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Blood Connect Website-078",
+      "category": "Blood Connect Website",
+      "question": "How do I contact a donor?",
+      "answer": "From the list of matched donors for your request, click 'Contact Donor' (or similar) next to the donor you'd like to reach. This will share the necessary contact step so you can coordinate the donation.",
+      "safety_note": "",
+      "source": "Blood Connect - Application Help Center (internal)",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Blood Connect Website-079",
+      "category": "Blood Connect Website",
+      "question": "How do I view my blood requests?",
+      "answer": "Log in as a requester and go to 'My Requests' in the navigation menu to see a list of all the blood requests you've created, along with their current status.",
+      "safety_note": "",
+      "source": "Blood Connect - Application Help Center (internal)",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Blood Connect Website-080",
+      "category": "Blood Connect Website",
+      "question": "How do I cancel a blood request?",
+      "answer": "Go to 'My Requests', find the request you want to cancel, and click the 'Cancel' button next to it. Once cancelled, the request will no longer be shown as active to donors.",
+      "safety_note": "",
+      "source": "Blood Connect - Application Help Center (internal)",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Blood Connect Website-081",
+      "category": "Blood Connect Website",
+      "question": "What does the 'Pending' status mean?",
+      "answer": "'Pending' means the request or an action on it (like a donor's response) has been submitted but not yet confirmed or acted upon.",
+      "safety_note": "",
+      "source": "Blood Connect - Application Help Center (internal)",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Blood Connect Website-082",
+      "category": "Blood Connect Website",
+      "question": "What does the 'Accepted' status mean?",
+      "answer": "'Accepted' means a donor has agreed to fulfil the blood request they were contacted about.",
+      "safety_note": "",
+      "source": "Blood Connect - Application Help Center (internal)",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Blood Connect Website-083",
+      "category": "Blood Connect Website",
+      "question": "What does the 'Rejected' status mean?",
+      "answer": "'Rejected' means a donor was contacted for a request but declined to donate at that time.",
+      "safety_note": "",
+      "source": "Blood Connect - Application Help Center (internal)",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Blood Connect Website-084",
+      "category": "Blood Connect Website",
+      "question": "What does the 'Cancelled' status mean?",
+      "answer": "'Cancelled' means the requester withdrew the blood request, so it is no longer active and donors will not be matched to it.",
+      "safety_note": "",
+      "source": "Blood Connect - Application Help Center (internal)",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Blood Connect Website-085",
+      "category": "Blood Connect Website",
+      "question": "What does the 'Open' status mean?",
+      "answer": "'Open' means the blood request is still active and Blood Connect is still looking for or displaying matching, available donors for it.",
+      "safety_note": "",
+      "source": "Blood Connect - Application Help Center (internal)",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Blood Connect Website-086",
+      "category": "Blood Connect Website",
+      "question": "What does 'Donor contacted' mean?",
+      "answer": "'Donor contacted' means the requester has reached out to a specific donor about this request, and is waiting for the donor to respond.",
+      "safety_note": "",
+      "source": "Blood Connect - Application Help Center (internal)",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Blood Connect Website-087",
+      "category": "Blood Connect Website",
+      "question": "What does 'Donor accepted' mean?",
+      "answer": "'Donor accepted' means the contacted donor has agreed to help with this specific blood request.",
+      "safety_note": "",
+      "source": "Blood Connect - Application Help Center (internal)",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Blood Connect Website-088",
+      "category": "Blood Connect Website",
+      "question": "What happens when a donor accepts a request?",
+      "answer": "When a donor accepts, the request status updates to reflect the acceptance, and the requester can proceed to coordinate the donation details (such as time and place) with that donor.",
+      "safety_note": "",
+      "source": "Blood Connect - Application Help Center (internal)",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Blood Connect Website-089",
+      "category": "Blood Connect Website",
+      "question": "What happens when a donor rejects a request?",
+      "answer": "When a donor rejects a request, that request typically remains open (or moves back to searching for other donors) so the requester can contact other matching donors instead.",
+      "safety_note": "",
+      "source": "Blood Connect - Application Help Center (internal)",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Blood Connect Website-090",
+      "category": "Blood Connect Website",
+      "question": "What happens when a donor becomes temporarily unavailable?",
+      "answer": "A donor can mark themselves as temporarily unavailable in their dashboard, and while unavailable they generally will not appear as an active match for new blood requests, until they mark themselves available again.",
+      "safety_note": "",
+      "source": "Blood Connect - Application Help Center (internal)",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Blood Connect Website-091",
+      "category": "Blood Connect Website",
+      "question": "How do I update my donor availability?",
+      "answer": "Log in to your donor dashboard, where you should see an option to toggle your availability status (available/unavailable) so requesters know whether to expect a response from you right now.",
+      "safety_note": "",
+      "source": "Blood Connect - Application Help Center (internal)",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Emergency and Safety-092",
+      "category": "Emergency and Safety",
+      "question": "Can this chatbot diagnose my medical condition?",
+      "answer": "No. This chatbot only provides general, educational information about blood donation and how the Blood Connect website works. It cannot diagnose any medical condition, and it does not replace a doctor's opinion.",
+      "safety_note": "For any diagnosis or personal medical concern, please consult a qualified doctor.",
+      "source": "Blood Connect - Application Help Center (internal)",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Emergency and Safety-093",
+      "category": "Emergency and Safety",
+      "question": "Can the chatbot tell me if I am eligible to donate blood?",
+      "answer": "The chatbot can share general eligibility guidelines, but it cannot give you a final yes/no answer. Final donor eligibility is always determined by the medical screening done in person at the blood donation centre.",
+      "safety_note": "Please treat all eligibility information here as general guidance, not a final decision.",
+      "source": "Blood Connect - Application Help Center (internal)",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Emergency and Safety-094",
+      "category": "Emergency and Safety",
+      "question": "Can the chatbot tell me if a donor is available near me right now?",
+      "answer": "This chatbot's knowledge base does not contain live donor data. To see real-time donor availability near you, please use the 'Find Donors' or 'New Request' feature on the Blood Connect website, which checks the live database.",
+      "safety_note": "",
+      "source": "Blood Connect - Application Help Center (internal)",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Emergency and Safety-095",
+      "category": "Emergency and Safety",
+      "question": "What should I do in a medical emergency?",
+      "answer": "If you or someone else is experiencing a medical emergency, do not rely on this chatbot. Contact your local emergency medical services immediately or go to the nearest hospital emergency department.",
+      "safety_note": "This chatbot cannot handle emergencies. Please seek immediate professional medical help.",
+      "source": "Blood Connect - Application Help Center (internal)",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Emergency and Safety-096",
+      "category": "Emergency and Safety",
+      "question": "I feel very unwell after donating blood - what should I do?",
+      "answer": "Please don't wait for a chatbot response. If you feel very unwell after donating (such as severe dizziness, fainting, prolonged bleeding, or chest pain), contact the donation centre staff immediately, or seek urgent medical care/emergency services if the centre is not reachable.",
+      "safety_note": "These symptoms can be serious. Seek immediate medical attention rather than relying on general chatbot information.",
+      "source": "Blood Connect - Application Help Center (internal)",
+      "last_reviewed": "2026-08-21"
+    },
+    {
+      "id": "Emergency and Safety-097",
+      "category": "Emergency and Safety",
+      "question": "Can I ask the chatbot to recommend medicine or treatment?",
+      "answer": "No, this chatbot will not recommend starting, stopping, or changing any medication or treatment. Please speak with a licensed doctor or pharmacist for anything related to medicines or treatment decisions.",
+      "safety_note": "Medication decisions should always be made with a qualified healthcare professional.",
+      "source": "Blood Connect - Application Help Center (internal)",
+      "last_reviewed": "2026-08-21"
+    }
+  ],
+  "questions_ai_should_not_answer_directly": [
+    {
+      "topic": "Definitive medical diagnosis",
+      "example_questions": [
+        "Do I have anemia?",
+        "Is this rash dangerous?",
+        "Why do I feel weak all the time?"
+      ],
+      "how_to_respond": "The chatbot should explain that it cannot diagnose medical conditions, give general educational context if relevant (e.g., what anemia is), and recommend the user see a doctor for a proper diagnosis."
+    },
+    {
+      "topic": "Medication instructions (start/stop/change/dosage)",
+      "example_questions": [
+        "Should I stop taking my blood pressure medicine before donating?",
+        "What dose of iron tablets should I take?"
+      ],
+      "how_to_respond": "The chatbot should decline to give medication instructions and direct the user to a doctor or pharmacist, while noting that donation staff will review their medication list at the centre."
+    },
+    {
+      "topic": "Final eligibility confirmation",
+      "example_questions": [
+        "Am I 100% eligible to donate blood tomorrow?",
+        "Confirm that I can donate given my condition."
+      ],
+      "how_to_respond": "The chatbot should give general eligibility guidelines but clearly state that only the in-person medical screening at the donation centre can give a final, confirmed answer."
+    },
+    {
+      "topic": "Live/real-time application data",
+      "example_questions": [
+        "Is there an O+ donor available near me right now?",
+        "How many pending requests do I have today?",
+        "Has donor X responded to my request yet?"
+      ],
+      "how_to_respond": "The chatbot should explain that it does not have access to live database information, and should direct the user to the relevant in-app feature (e.g., 'Find Donors', 'My Requests') where this data is fetched live from the Blood Connect database."
+    },
+    {
+      "topic": "Emergency medical situations",
+      "example_questions": [
+        "I'm bleeding heavily, what do I do?",
+        "Someone just fainted, help!"
+      ],
+      "how_to_respond": "The chatbot should immediately advise the user to contact emergency medical services or go to the nearest hospital, and avoid giving step-by-step medical treatment instructions itself."
+    },
+    {
+      "topic": "Personalized clinical risk assessment",
+      "example_questions": [
+        "Given my diabetes and blood pressure, is it safe for me specifically to donate?"
+      ],
+      "how_to_respond": "The chatbot should give general information about the conditions mentioned, but explain that a personalized risk assessment requires in-person screening by trained medical staff, since it depends on details the chatbot cannot safely evaluate."
+    }
+  ]
+}

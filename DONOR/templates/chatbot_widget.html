@@ -1,0 +1,654 @@
+{% load static %}
+
+<!-- Floating AI chatbot launcher -->
+<button
+  id="bc-chat-toggle"
+  type="button"
+  aria-label="Chat with Blood Connect Assistant"
+  aria-expanded="false"
+>
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    width="28"
+    height="28"
+    aria-hidden="true"
+  >
+    <path
+      d="M12 3C6.75 3 2.5 6.7 2.5 11.25c0 2.53 1.32 4.8 3.4 6.32-.14 1.14-.53 2.36-1.4 3.43a.5.5 0 0 0 .49.81c1.87-.38 3.4-1.15 4.5-1.87.79.17 1.62.26 2.51.26 5.25 0 9.5-3.7 9.5-8.25S17.25 3 12 3Z"
+      fill="currentColor"
+    />
+  </svg>
+</button>
+
+<!-- Chat panel -->
+<div
+  id="bc-chat-panel"
+  class="bc-chat-panel"
+  role="dialog"
+  aria-label="Blood Connect Assistant"
+  aria-hidden="true"
+  hidden
+>
+  <div class="bc-chat-header">
+    <div class="bc-chat-header-info">
+      <span class="bc-chat-header-mark">🩸</span>
+
+      <div>
+        <strong>Blood Connect Assistant</strong>
+        <span>Ask about donation, eligibility or the site</span>
+      </div>
+    </div>
+
+    <button
+      id="bc-chat-close"
+      type="button"
+      aria-label="Close chat"
+    >
+      <svg
+        viewBox="0 0 24 24"
+        width="16"
+        height="16"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
+        <path
+          d="M6 6l12 12M18 6L6 18"
+          stroke="currentColor"
+          stroke-width="2.3"
+          stroke-linecap="round"
+        />
+      </svg>
+    </button>
+  </div>
+
+  <div id="bc-chat-messages" class="bc-chat-messages">
+    <div class="bc-msg bc-msg-bot">
+      Hey! I'm the Blood Connect Assistant. Ask me anything about
+      blood groups, donor eligibility, donating safely, or how this website
+      works — English ya Roman Urdu, dono mein pooch sakte hain.
+
+      <div class="bc-msg-note">
+        I can't diagnose conditions or confirm live donor availability.
+        For that, please use the site's live pages or talk to a doctor.
+      </div>
+    </div>
+  </div>
+
+  <form
+    id="bc-chat-form"
+    class="bc-chat-form"
+    autocomplete="off"
+  >
+    {% csrf_token %}
+
+    <input
+      id="bc-chat-input"
+      type="text"
+      placeholder="Type your question…"
+      maxlength="500"
+      required
+    />
+
+    <button
+      type="submit"
+      class="btn btn-primary"
+      id="bc-chat-send"
+    >
+      Send
+    </button>
+  </form>
+</div>
+
+<style>
+  /* Floating open button */
+ #bc-chat-toggle {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 0;
+  background: #b3132b; /* webpage ka red color */
+  color: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 14px 32px rgba(179, 19, 43, 0.4);
+  z-index: 200;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+#bc-chat-toggle:hover {
+  background: #8f1024; /* dark red hover color */
+  transform: translateY(-2px);
+}
+  #bc-chat-toggle.bc-open {
+    display: none;
+  }
+
+  /* Chat panel */
+  .bc-chat-panel {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    width: min(360px, calc(100vw - 32px));
+    height: min(520px, calc(100vh - 100px));
+    background: #fff;
+    border: 1px solid var(--line, #eadfe1);
+    border-radius: 20px;
+    box-shadow: var(--shadow, 0 12px 40px rgba(0, 0, 0, 0.18));
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 200;
+  }
+
+  /*
+    Important:
+    .bc-chat-panel has display:flex.
+    This rule ensures hidden panel remains invisible.
+  */
+  .bc-chat-panel[hidden] {
+    display: none !important;
+  }
+
+  /* Header */
+  .bc-chat-header {
+    background: var(--red, #b3132b);
+    color: #fff;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .bc-chat-header-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .bc-chat-header-mark {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.18);
+    display: grid;
+    place-items: center;
+    font-size: 17px;
+  }
+
+  .bc-chat-header-info strong {
+    display: block;
+    font-size: 14px;
+  }
+
+  .bc-chat-header-info span {
+    display: block;
+    font-size: 11px;
+    opacity: 0.85;
+  }
+
+  /* Close button */
+  #bc-chat-close {
+    background: rgba(255, 255, 255, 0.16);
+    border: 0;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    cursor: pointer;
+    line-height: 1;
+    padding: 0;
+    flex: 0 0 auto;
+    transition: background 0.15s ease, transform 0.15s ease;
+  }
+
+  #bc-chat-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: rotate(90deg);
+  }
+
+  #bc-chat-close:focus-visible,
+  #bc-chat-toggle:focus-visible,
+  #bc-chat-send:focus-visible,
+  #bc-chat-input:focus-visible {
+    outline: 3px solid rgba(179, 19, 43, 0.3);
+    outline-offset: 2px;
+  }
+
+  /* Messages area */
+  .bc-chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: var(--bg, #faf6f6);
+  }
+
+  /* Message bubbles */
+  .bc-msg {
+    max-width: 88%;
+    padding: 10px 13px;
+    border-radius: 14px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .bc-msg-bot {
+    align-self: flex-start;
+    background: #fff;
+    border: 1px solid var(--line, #eadfe1);
+    color: var(--ink, #241b1d);
+    border-bottom-left-radius: 4px;
+  }
+
+  .bc-msg-user {
+    align-self: flex-end;
+    background: var(--red, #b3132b);
+    color: #fff;
+    border-bottom-right-radius: 4px;
+  }
+
+  .bc-msg-note {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px dashed var(--line, #eadfe1);
+    font-size: 11px;
+    color: var(--muted, #76676a);
+    white-space: normal;
+  }
+
+  .bc-msg-source {
+    margin-top: 4px;
+    font-size: 10.5px;
+    color: var(--muted, #76676a);
+    white-space: normal;
+  }
+
+  /* Streaming cursor */
+  .bc-cursor {
+    display: inline-block;
+    width: 2px;
+    height: 12px;
+    background: var(--muted, #76676a);
+    margin-left: 2px;
+    animation: bc-blink 0.9s steps(1) infinite;
+    vertical-align: middle;
+  }
+
+  @keyframes bc-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  /* Form */
+  .bc-chat-form {
+    display: flex;
+    gap: 8px;
+    padding: 12px;
+    border-top: 1px solid var(--line, #eadfe1);
+    background: #fff;
+  }
+
+  .bc-chat-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid #d9cccf;
+    border-radius: 11px;
+    font: 500 13.5px inherit;
+    outline: none;
+  }
+
+  .bc-chat-form input:focus {
+    border-color: var(--red, #b3132b);
+    box-shadow: 0 0 0 3px rgba(179, 19, 43, 0.08);
+  }
+
+  .bc-chat-form input:disabled {
+    opacity: 0.6;
+  }
+
+  .bc-chat-form .btn {
+    padding: 10px 16px;
+  }
+
+  .bc-chat-form .btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  /* Mobile */
+  @media (max-width: 480px) {
+    .bc-chat-panel {
+      right: 10px;
+      bottom: 10px;
+      width: calc(100vw - 20px);
+      height: calc(100vh - 90px);
+    }
+
+    #bc-chat-toggle {
+      right: 14px;
+      bottom: 14px;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const toggleBtn = document.getElementById("bc-chat-toggle");
+    const closeBtn = document.getElementById("bc-chat-close");
+    const panel = document.getElementById("bc-chat-panel");
+    const form = document.getElementById("bc-chat-form");
+    const input = document.getElementById("bc-chat-input");
+    const messages = document.getElementById("bc-chat-messages");
+    const sendBtn = document.getElementById("bc-chat-send");
+
+    const STREAM_URL = "{% url 'chatbot_ask_stream' %}";
+
+    const chatHistory = [];
+
+    if (!toggleBtn || !closeBtn || !panel || !form || !input) {
+      console.error("Chatbot elements not found.");
+      return;
+    }
+
+    function getCookie(name) {
+      const cookies = document.cookie.split(";");
+
+      for (const cookie of cookies) {
+        const trimmedCookie = cookie.trim();
+
+        if (trimmedCookie.startsWith(name + "=")) {
+          return decodeURIComponent(
+            trimmedCookie.substring(name.length + 1)
+          );
+        }
+      }
+
+      return null;
+    }
+
+    function scrollMessagesToBottom() {
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    function openChat() {
+      panel.hidden = false;
+      panel.setAttribute("aria-hidden", "false");
+
+      toggleBtn.classList.add("bc-open");
+      toggleBtn.setAttribute("aria-expanded", "true");
+
+      input.focus();
+    }
+
+    function closeChat() {
+      panel.hidden = true;
+      panel.setAttribute("aria-hidden", "true");
+
+      toggleBtn.classList.remove("bc-open");
+      toggleBtn.setAttribute("aria-expanded", "false");
+
+      toggleBtn.focus();
+    }
+
+    /*
+      Direct listeners are more reliable than document delegation
+      for these two fixed buttons.
+    */
+    toggleBtn.addEventListener("click", function (event) {
+      event.preventDefault();
+      openChat();
+    });
+
+    closeBtn.addEventListener("click", function (event) {
+      event.preventDefault();
+      closeChat();
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && !panel.hidden) {
+        closeChat();
+      }
+    });
+
+    function addUserMessage(text) {
+      const div = document.createElement("div");
+
+      div.className = "bc-msg bc-msg-user";
+      div.textContent = text;
+
+      messages.appendChild(div);
+      scrollMessagesToBottom();
+    }
+
+    function createBotBubble() {
+      const div = document.createElement("div");
+      div.className = "bc-msg bc-msg-bot";
+
+      const textSpan = document.createElement("span");
+      textSpan.className = "bc-text";
+
+      const cursor = document.createElement("span");
+      cursor.className = "bc-cursor";
+      cursor.setAttribute("aria-hidden", "true");
+
+      div.appendChild(textSpan);
+      div.appendChild(cursor);
+
+      messages.appendChild(div);
+      scrollMessagesToBottom();
+
+      return {
+        div: div,
+        textSpan: textSpan,
+        cursor: cursor
+      };
+    }
+
+    function appendMeta(div, meta) {
+      if (!meta) {
+        return;
+      }
+
+      if (meta.safety_note) {
+        const note = document.createElement("div");
+
+        note.className = "bc-msg-note";
+        note.textContent = meta.safety_note;
+
+        div.appendChild(note);
+      }
+
+      if (meta.source) {
+        const source = document.createElement("div");
+
+        source.className = "bc-msg-source";
+        source.textContent = "Source: " + meta.source;
+
+        div.appendChild(source);
+      }
+    }
+
+    function parseSSEEvent(rawEvent) {
+      let eventType = "message";
+      const dataLines = [];
+
+      const lines = rawEvent.split(/\r?\n/);
+
+      for (const line of lines) {
+        if (line.startsWith("event:")) {
+          eventType = line.slice(6).trim();
+        } else if (line.startsWith("data:")) {
+          dataLines.push(line.slice(5).replace(/^ /, ""));
+        }
+      }
+
+      return {
+        eventType: eventType,
+        data: dataLines.join("\n")
+      };
+    }
+
+    async function streamAsk(userText) {
+      const {
+        div: botDiv,
+        textSpan,
+        cursor
+      } = createBotBubble();
+
+      try {
+        const csrfToken = getCookie("csrftoken");
+
+        const response = await fetch(STREAM_URL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "X-CSRFToken": csrfToken || ""
+          },
+          credentials: "same-origin",
+          body: JSON.stringify({
+    message: userText,
+    history: chatHistory.slice(-6)
+})
+        });
+
+        if (!response.ok || !response.body) {
+          textSpan.textContent =
+            "Sorry, something went wrong on my end. Please try again in a moment.";
+
+          return;
+        }
+
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+
+        let buffer = "";
+
+        while (true) {
+          const result = await reader.read();
+          const value = result.value;
+          const done = result.done;
+
+          if (done) {
+            break;
+          }
+
+          buffer += decoder.decode(value, {
+            stream: true
+          });
+
+          let separatorIndex;
+
+          while (
+            (separatorIndex = buffer.indexOf("\n\n")) !== -1
+          ) {
+            const rawEvent = buffer.slice(0, separatorIndex);
+
+            buffer = buffer.slice(separatorIndex + 2);
+
+            if (!rawEvent.trim()) {
+              continue;
+            }
+
+            const parsedEvent = parseSSEEvent(rawEvent);
+            const eventType = parsedEvent.eventType;
+            const data = parsedEvent.data;
+
+            if (eventType === "done") {
+              try {
+                const meta = JSON.parse(data);
+                appendMeta(botDiv, meta);
+              } catch (error) {
+                console.warn("Invalid done metadata:", error);
+              }
+            } else if (eventType === "error") {
+              if (!textSpan.textContent.trim()) {
+                textSpan.textContent =
+                  "Sorry, I ran into an issue answering that. Please try again.";
+              }
+            } else {
+              textSpan.textContent += data;
+              scrollMessagesToBottom();
+            }
+          }
+        }
+
+        /*
+          Process any remaining SSE data after stream ends.
+        */
+        if (buffer.trim()) {
+          const parsedEvent = parseSSEEvent(buffer);
+
+          if (parsedEvent.eventType === "done") {
+            try {
+              appendMeta(botDiv, JSON.parse(parsedEvent.data));
+            } catch (error) {
+              console.warn("Invalid final metadata:", error);
+            }
+          } else if (parsedEvent.eventType !== "error") {
+            textSpan.textContent += parsedEvent.data;
+          }
+        }
+      } catch (error) {
+        console.error("Chatbot request failed:", error);
+
+        if (!textSpan.textContent.trim()) {
+          textSpan.textContent =
+            "Sorry, I couldn't reach the server. Please check your connection and try again.";
+        }
+      } finally {
+        if (cursor && cursor.parentNode) {
+          cursor.remove();
+        }
+
+        const botText = textSpan.textContent.trim();
+if (botText) {
+  chatHistory.push({ role: "user", text: userText });
+  chatHistory.push({ role: "bot", text: botText });
+}
+
+        scrollMessagesToBottom();
+      }
+    }
+
+    form.addEventListener("submit", async function (event) {
+      event.preventDefault();
+
+      const text = input.value.trim();
+
+      if (!text) {
+        return;
+      }
+
+      addUserMessage(text);
+
+      input.value = "";
+      input.disabled = true;
+      sendBtn.disabled = true;
+
+      try {
+        await streamAsk(text);
+      } finally {
+        input.disabled = false;
+        sendBtn.disabled = false;
+        input.focus();
+      }
+    });
+  });
+</script>

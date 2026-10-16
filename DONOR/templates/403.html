@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Access denied — Blood Connect{% endblock %}
+{% block meta_description %}You do not have permission to open this page.{% endblock %}
+{% block content %}
+<main id="main" class="error-page">
+  <div class="error-code" aria-hidden="true">403</div>
+  <h1>Access denied</h1>
+  <p>You do not have permission to open this page.</p>
+  <div class="hero-actions" style="justify-content:center">
+    <a class="btn btn-solid" href="{% url 'index' %}">Back to Home</a>
+    <a class="btn btn-outline" href="{% url 'login' %}">Login</a>
+  </div>
+</main>
+{% endblock %}

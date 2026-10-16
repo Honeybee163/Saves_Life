@@ -1,0 +1,27 @@
+{% extends 'staff/base.html' %}
+{% block title %}Donor requests{% endblock %}
+{% block content %}
+<h1>Donor requests</h1><p class="sub">Read-only overview. The requester confirms when blood was actually donated (this starts the donor's 2‑month cooldown); admins only verify requesters.</p>
+<div class="tabs">{% for label, n in tabs %}<a class="{% if status == label %}on{% endif %}" href="?status={{ label }}{% if q %}&q={{ q|urlencode }}{% endif %}">{{ label }}<small>{{ n }}</small></a>{% endfor %}</div>
+<form class="bar" method="get"><input type="hidden" name="status" value="{{ status }}"><input type="search" name="q" value="{{ q }}" placeholder="Search donor or hospital"><button class="btn" type="submit">Search</button></form>
+{% if page.object_list %}
+<div class="wrap"><table class="tbl"><thead><tr><th>Donor</th><th>Hospital</th><th>Blood need</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+{% for b in page %}
+<tr>
+  <td><b>{{ b.donor.name }}</b> <span class="badge">{{ b.donor.blood_grp }}</span><small>{{ b.donor.phone|default:'no phone' }} · {{ b.donor.email }}</small></td>
+  <td>{{ b.requester.hospital_name }}<small>{{ b.requester.city }}</small></td>
+  <td>{% if b.need %}{{ b.need.required_units }} unit(s) {{ b.need.required_blood_group }}<small>{{ b.need.date_and_time|date:'d M Y, h:i A' }}</small>{% else %}—{% endif %}</td>
+  <td><span class="badge {{ b.status }}">{{ b.status }}</span><small>{% if b.status == 'Completed' %}Donated {{ b.donation_date|date:'d M Y' }}{% elif b.accepted_at %}Accepted {{ b.accepted_at|date:'d M, h:i A' }}{% else %}Sent {{ b.created_at|date:'d M, h:i A' }}{% endif %}</small></td>
+  <td>
+    {% if b.status == 'Accepted' %}
+    <div class="row">
+      <form method="post" action="{% url 'staff_donor_request_cancel' b.id %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="btn bad" type="submit" onclick="return confirm('Cancel this request without recording a donation?')">Cancel</button></form>
+    </div>
+    {% elif b.status == 'Pending' %}
+    <form method="post" action="{% url 'staff_donor_request_cancel' b.id %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button class="btn bad" type="submit" onclick="return confirm('Cancel this request?')">Cancel</button></form>
+    {% else %}<span class="sub" style="margin:0">—</span>{% endif %}
+  </td>
+</tr>{% endfor %}</tbody></table></div>
+{% include 'staff/_pager.html' %}
+{% else %}<div class="empty">No donor requests in this view.</div>{% endif %}
+{% endblock %}

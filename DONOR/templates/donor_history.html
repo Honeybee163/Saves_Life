@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block meta_description %}Your donation history and badges on Blood Connect.{% endblock %}
+
+{% block title %}My donation history — Blood Connect{% endblock %}
+{% block content %}
+<main>
+  <div class="shell">
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">Donor area</div>
+        <h1 class="page-title">My donation history</h1>
+        <p class="lead">Every donation you made, the requests you accepted, and the badges you earned.</p>
+      </div>
+      <a class="btn" href="{% url 'donor_dashboard' %}">← Dashboard</a>
+    </div>
+
+    <div class="request-summary">
+      <div class="metric"><span>Lives saved</span><strong>{{ lives_saved }}</strong></div>
+      <div class="metric"><span>Donations</span><strong>{{ donation_count }}</strong></div>
+      <div class="metric"><span>Requests accepted</span><strong>{{ accepted_count }}</strong></div>
+      <div class="metric"><span>Requests received</span><strong>{{ received_count }}</strong></div>
+    </div>
+
+    {% if next_available %}
+    <div class="card"><strong>Resting until {{ next_available|date:'d M Y' }}.</strong> We'll email you the day you can donate again.</div>
+    {% elif donation_count %}
+    <div class="card"><strong>You can donate again.</strong> Keep an eye on your dashboard for matching requests.</div>
+    {% endif %}
+
+    <h2 style="margin:26px 0 10px">Badges <small class="muted">({{ earned_count }} of {{ badges|length }} earned)</small></h2>
+    <div class="grid grid-2">
+      {% for b in badges %}
+      <div class="card" style="{% if not b.earned %}opacity:.55{% endif %}">
+        <div style="display:flex;gap:14px;align-items:center">
+          <div aria-hidden="true" style="font-size:34px">{% if b.earned %}🏅{% else %}🔒{% endif %}</div>
+          <div>
+            <strong>{{ b.name }}</strong>
+            <p class="muted" style="margin:2px 0 0">{{ b.description }}</p>
+            {% if not b.earned %}<p class="muted" style="margin:4px 0 0">{{ b.progress }} / {{ b.target }}</p>{% endif %}
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% if next_badge %}
+    <p class="muted" style="margin-top:10px">Next badge: <strong>{{ next_badge.name }}</strong> — {{ next_badge.progress }} of {{ next_badge.target }} so far.</p>
+    {% endif %}
+
+    <h2 style="margin:26px 0 10px">Donations</h2>
+    {% for d in donations %}
+    <div class="card request-card">
+      <div>
+        <span class="badge accepted">Donated</span>
+        <h2>{{ d.donation_date|date:'d M Y' }} · {{ d.donor.blood_grp }}</h2>
+        <p class="muted">{{ d.requester.hospital_name }}, {{ d.requester.city }}{% if d.need and d.need.patient_name %} · for {{ d.need.patient_name }}{% endif %}</p>
+        <p class="muted">Certificate no. {{ d.certificate_no }}</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="{% url 'donor_certificate' d.id %}">Download certificate (PDF)</a>
+      </div>
+    </div>
+    {% empty %}
+    <div class="card empty"><div class="empty-icon">🩸</div><h3>No donations yet</h3><p>When a requester confirms your donation it appears here, together with your certificate.</p></div>
+    {% endfor %}
+  </div>
+</main>
+{% endblock %}

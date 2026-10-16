@@ -1,0 +1,40 @@
+{% extends 'admin/change_form.html' %}
+
+{% block after_field_sets %}
+{{ block.super }}
+{% if original %}
+<div class="module aligned">
+  <h2>Requester verification</h2>
+  <p>
+    Current status: <strong>{{ original.verification_status }}</strong>
+    {% if original.proof_type %} · Proof type: {{ original.get_proof_type_display }}{% endif %}
+    · Registered: {{ original.created_at }}
+  </p>
+  {% if original.verified_by %}<p>Approved by {{ original.verified_by }} on {{ original.verified_at }}.</p>{% endif %}
+  {% if original.rejected_by %}<p>Rejected by {{ original.rejected_by }} on {{ original.rejected_at }}.</p>{% endif %}
+  {% if original.proof_document %}
+  <p>
+    <a href="{% url 'admin_requester_proof' original.pk %}" target="_blank">View / download uploaded proof</a>
+  </p>
+  {% endif %}
+  {% if original.verification_status != 'Approved' %}
+  <form method="post" action="{% url 'admin:donor_requester_verify' original.pk %}" style="margin: 12px 0;">
+    {% csrf_token %}
+    <input type="hidden" name="verification_action" value="approve">
+    <button type="submit" class="default">Approve / Verify requester</button>
+  </form>
+  {% endif %}
+  {% if original.verification_status != 'Rejected' %}
+  <form method="post" action="{% url 'admin:donor_requester_verify' original.pk %}" style="margin: 12px 0;">
+    {% csrf_token %}
+    <input type="hidden" name="verification_action" value="reject">
+    <p>
+      <label for="id_rejection_reason_admin">Rejection reason (required to reject)</label><br>
+      <textarea name="rejection_reason" id="id_rejection_reason_admin" rows="3" cols="60">{{ original.rejection_reason }}</textarea>
+    </p>
+    <button type="submit">Reject requester</button>
+  </form>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

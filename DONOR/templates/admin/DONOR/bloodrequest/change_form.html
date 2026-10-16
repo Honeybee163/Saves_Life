@@ -1,0 +1,35 @@
+{% extends 'admin/change_form.html' %}
+
+{% block after_field_sets %}
+{{ block.super }}
+{% if original and original.status == 'Accepted' %}
+<div class="module aligned">
+  <p>Donations are confirmed by the requester, not by admins. Admins only verify requesters.</p>
+</div>
+<div class="module aligned">
+  <h2>Accepted donor</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Donor</th>
+        <th>Blood group</th>
+        <th>Phone</th>
+        <th>Email</th>
+        <th>Status</th>
+        <th>Accepted</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>{{ original.donor.name }}</td>
+        <td>{{ original.donor.blood_grp }}</td>
+        <td>{{ original.donor.phone|default:'—' }}</td>
+        <td>{{ original.donor.email }}</td>
+        <td>{{ original.status }}</td>
+        <td>{{ original.accepted_at|default:original.responded_at }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+{% endif %}
+{% endblock %}

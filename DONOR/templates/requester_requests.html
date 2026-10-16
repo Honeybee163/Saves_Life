@@ -1,0 +1,492 @@
+{% extends 'base.html' %}
+{% block meta_description %}Track your blood requests.{% endblock %}
+
+
+{% load tz %}
+{% block title %}My Requests — Blood Connect{% endblock %}
+
+{% block content %}
+
+<main>
+  <div class="shell">
+
+    <!-- =========================
+         PAGE HEADER
+    ========================== -->
+    <div class="page-head">
+
+      <div>
+        <div class="eyebrow">{{ role.eyebrow }}</div>
+
+        <h1 class="page-title">
+          {{ role.title }}
+        </h1>
+
+        <p class="lead">
+          {{ role.lead }}
+        </p>
+      </div>
+
+      <a
+        class="btn btn-primary"
+        href="{% url 'new_request' requester.id %}"
+      >
+        + New Blood Request
+      </a>
+
+    </div>
+
+
+    <!-- =========================
+         SUMMARY
+    ========================== -->
+    <div class="request-summary">
+
+      <div class="metric">
+        <span>{{ role.name_label }}</span>
+        <strong>
+          {{ requester.hospital_name }}
+        </strong>
+      </div>
+
+      <div class="metric">
+        <span>Active needs</span>
+        <strong>
+          {{ stats.active }}
+        </strong>
+      </div>
+
+      <div class="metric">
+        <span>Fulfilled</span>
+        <strong>
+          {{ stats.fulfilled }}
+        </strong>
+      </div>
+
+      <div class="metric">
+        <span>Expired</span>
+        <strong>
+          {{ stats.expired }}
+        </strong>
+      </div>
+
+      <div class="metric">
+        <span>Donor requests</span>
+        <strong>
+          {{ blood_requests|length }}
+        </strong>
+      </div>
+
+      <div class="metric">
+        <span>Location</span>
+        <strong>
+          {{ requester.city }}
+        </strong>
+      </div>
+
+    </div>
+
+
+    <!-- =========================
+         BLOOD NEEDS
+    ========================== -->
+    <div class="grid grid-2">
+
+      {% for need in needs %}
+
+      <div class="card request-card">
+
+        <div>
+
+          <!-- STATUS -->
+          <span
+            class="badge
+            {% if need.status == 'Donor accepted' or need.status == 'Fulfilled' %}
+              accepted
+            {% elif need.status == 'Open' %}
+              available
+            {% elif need.status == 'Donor contacted' %}
+              pending
+            {% else %}
+              cancelled
+            {% endif %}
+            "
+          >
+            {{ need.status }}
+          </span>
+
+
+          <!-- BLOOD GROUP + UNITS -->
+          <h2>
+
+            {{ need.required_blood_group }}
+
+            ·
+
+            {{ need.required_units }}
+
+            unit{{ need.required_units|pluralize }}
+
+          </h2>
+
+
+          <!-- REQUEST INFORMATION -->
+          <p class="muted">
+
+            {{ need.urgency }}
+
+            ·
+
+            {{ need.date_and_time|date:'d M Y, h:i A' }}
+
+            {% if need.patient_name %}
+
+              · Patient:
+              {{ need.patient_name }}
+
+            {% endif %}
+
+          </p>
+
+
+          {% timezone "Asia/Karachi" %}
+          {% if need.status == 'Expired' %}
+            <p class="muted">
+              ⏱ Expired{% if need.expired_at %} on {{ need.expired_at|date:'d M, h:i A' }}{% endif %} —
+              no donor accepted in time, so donors are no longer contacted.
+              <a href="{% url 'new_request' requester.id %}">Create a new request</a>
+            </p>
+          {% elif need.expires_at and need.status == 'Open' or need.expires_at and need.status == 'Donor contacted' %}
+            <p class="muted">
+              ⏱ Closes automatically at {{ need.expires_at|date:'d M, h:i A' }} if no donor accepts.
+            </p>
+          {% endif %}
+          {% endtimezone %}
+
+          <!-- DONOR REQUEST COUNT -->
+          <p>
+
+            <strong>
+              {{ need.donor_requests.all|length }}
+            </strong>
+
+            donor request{{ need.donor_requests.all|length|pluralize }}
+
+            created for this need.
+
+          </p>
+
+
+          <!-- =========================
+               ACCEPTED DONORS
+          ========================== -->
+
+          <div
+            class="contact-box"
+            style="margin-top: 12px"
+          >
+
+            <strong>
+              Accepted donors
+            </strong>
+
+
+            {% for r in need.donor_requests.all %}
+
+              {% if r.status == 'Accepted' or r.status == 'Completed' %}
+
+                <p>
+
+                  {{ r.donor.name }}
+
+                  ·
+
+                  {{ r.donor.blood_grp }}
+
+                  ·
+
+                  {{ r.donor.email }}
+
+                  {% if r.donor.phone %}
+
+                    ·
+                    {{ r.donor.phone }}
+
+                  {% endif %}
+
+                  ·
+
+                  {{ r.status }}
+
+                  {% if r.responded_at %}
+
+                    ·
+                    {{ r.responded_at|date:'d M Y, h:i A' }}
+
+                  {% endif %}
+
+                </p>
+
+              {% endif %}
+
+            {% empty %}
+
+              <p class="muted">
+                No donor requests yet.
+              </p>
+
+            {% endfor %}
+
+          </div>
+
+
+          <!-- FIND DONORS / CANCEL REQUEST -->
+          <div class="form-actions">
+
+            {% if need.status == 'Open' or need.status == 'Donor contacted' or need.status == 'Donor accepted' %}
+
+            <a
+              class="btn btn-primary"
+              href="{% url 'get_donors_for_need' requester.id need.id %}"
+            >
+              Find {{ need.required_blood_group }} Donors
+            </a>
+
+            <form
+              method="post"
+              action="{% url 'cancel_need' requester.id need.id %}"
+              style="display: inline"
+            >
+              {% csrf_token %}
+              <button class="btn btn-danger" type="submit">
+                Cancel blood request
+              </button>
+            </form>
+
+            {% endif %}
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- NO NEEDS -->
+      {% empty %}
+
+      <div class="card empty">
+
+        <h3>
+          No blood needs yet
+        </h3>
+
+        <a
+          class="btn btn-primary"
+          href="{% url 'new_request' requester.id %}"
+        >
+          Create request
+        </a>
+
+      </div>
+
+      {% endfor %}
+
+    </div>
+
+
+    <!-- =========================
+         DONOR REQUESTS
+    ========================== -->
+
+    <div style="margin-top: 24px">
+
+      <h2>
+        Donor requests
+      </h2>
+
+
+      {% for r in blood_requests %}
+
+      <div class="card request-card">
+
+        <div>
+
+          <!-- REQUEST STATUS -->
+          <span
+            class="badge
+            {% if r.status == 'Pending' %}
+              pending
+            {% elif r.status == 'Accepted' or r.status == 'Completed' %}
+              accepted
+            {% elif r.status == 'Rejected' %}
+              rejected
+            {% else %}
+              cancelled
+            {% endif %}
+            "
+          >
+            {{ r.status }}
+          </span>
+
+
+          <!-- DONOR -->
+          <h3>
+
+            {% if r.need %}{{ r.need.required_blood_group }}{% else %}Blood request{% endif %}
+
+            —
+
+            {{ r.donor.name }}
+
+          </h3>
+
+
+          <!-- REQUEST DETAILS -->
+          <p class="muted">
+
+            {% if r.need %}{{ r.need.required_units }} unit{{ r.need.required_units|pluralize }}{% endif %}
+
+            ·
+
+            Sent
+            {{ r.created_at|date:'d M Y, h:i A' }}
+
+          </p>
+
+
+          <!-- =========================
+               ACCEPTED DONOR CONTACT
+          ========================== -->
+
+          {% if r.status == 'Accepted' or r.status == 'Completed' %}
+
+          <div class="contact-box">
+
+            <strong>
+              🎉 Donor contact
+            </strong>
+
+            <p>
+
+              {{ r.donor.name }}
+
+              ·
+
+              {{ r.donor.blood_grp }}
+
+              ·
+
+              {{ r.donor.email }}
+
+              {% if r.donor.phone %}
+
+                ·
+                {{ r.donor.phone }}
+
+              {% endif %}
+
+            </p>
+
+          </div>
+
+          {% endif %}
+
+        </div>
+
+
+        <!-- =========================
+             CANCEL BUTTON
+        ========================== -->
+
+        {% if r.status == 'Accepted' %}
+
+        <form
+          method="post"
+          action="{% url 'complete_donation_by_requester' r.id %}"
+          style="margin-bottom: 8px"
+        >
+
+          {% csrf_token %}
+
+          <label class="muted" for="donation_date_{{ r.id }}">
+            Donation date (empty = today)
+          </label>
+
+          <input
+            type="date"
+            id="donation_date_{{ r.id }}"
+            name="donation_date"
+            max="{% now 'Y-m-d' %}"
+          >
+
+          <button
+            class="btn btn-primary"
+            type="submit"
+            onclick="return confirm('Confirm that this donor actually donated blood? The donor will be unavailable for 2 months.')"
+          >
+            Donation done
+          </button>
+
+        </form>
+
+        {% endif %}
+
+        {% if r.status == 'Pending' or r.status == 'Accepted' %}
+
+        <form
+          method="post"
+          action="{% url 'cancel_blood_request' r.id %}"
+        >
+
+          {% csrf_token %}
+
+          <button
+            class="btn btn-danger"
+            type="submit"
+          >
+
+            {% if r.status == 'Accepted' %}
+
+              Cancel (no donation)
+
+            {% else %}
+
+              Cancel
+
+            {% endif %}
+
+          </button>
+
+        </form>
+
+        {% endif %}
+
+      </div>
+
+
+      <!-- NO DONOR REQUESTS -->
+      {% empty %}
+
+      <div class="card empty">
+
+        <p>
+
+          No donor contacts yet.
+
+          Matching available donors are notified when you
+          create a blood request.
+
+        </p>
+
+      </div>
+
+      {% endfor %}
+
+    </div>
+
+  </div>
+</main>
+
+{% endblock %}
+

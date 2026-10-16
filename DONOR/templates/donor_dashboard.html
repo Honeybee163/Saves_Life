@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block meta_description %}Your Blood Connect donor dashboard.{% endblock %}
+{% block title %}Donor Dashboard — Blood Connect{% endblock %}{% block content %}
+<main>
+  <div class="shell">
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">Donor area</div>
+        <h1 class="page-title">Welcome, {{ donor.name }}</h1>
+        <p class="lead">Review incoming blood requests and keep your availability up to date.</p>
+      </div>
+      <span class="badge {% if unavailability_reason %}unavailable{% else %}available{% endif %}">{% if unavailability_reason %}Unavailable{% else %}Available{% endif %}</span>
+      <a class="btn" href="{% url 'donor_history' %}">History &amp; certificates</a>
+    </div>
+
+    <div class="request-summary">
+      <div class="metric"><span>Blood group</span><strong>{{ donor.blood_grp }}</strong></div>
+      <div class="metric"><span>City</span><strong>{{ donor.city }}</strong></div>
+      <div class="metric">
+        <span>Availability</span>
+        <strong>{% if unavailability_reason %}Unavailable{% else %}Available{% endif %}</strong>
+        {% if unavailability_reason %}<span class="muted"> ({{ unavailability_reason }})</span>{% endif %}
+      </div>
+      <div class="metric"><span>Requests</span><strong>{{ blood_requests|length }}</strong></div>
+    </div>
+
+    {% if donor.last_donation_date %}
+    <p class="muted">Last donation: {{ donor.last_donation_date|date:'d M Y' }}{% if donor.unavailable_until %} · Next available: {{ donor.unavailable_until|date:'d M Y' }}{% endif %}</p>
+    {% endif %}
+    {% if cooldown_until %}
+    <div class="card"><strong>Thank you for donating!</strong> You are unavailable for blood donation for 2 months, until <strong>{{ cooldown_until|date:'d M Y' }}</strong>. You will not receive new requests until then.</div>
+    {% endif %}
+
+    {% if blood_requests %}
+    {% for r in blood_requests %}
+    <div class="card request-card">
+      <div>
+        <span class="badge {% if r.status == 'Pending' %}pending{% elif r.status == 'Accepted' or r.status == 'Completed' %}accepted{% elif r.status == 'Rejected' %}rejected{% else %}cancelled{% endif %}">{{ r.status }}</span>
+        <h2>{{ r.requester.hospital_name }}</h2>
+        {% if r.need %}
+        <p class="muted">{{ r.requester.city }} · {{ r.need.required_blood_group }} · {{ r.need.required_units }} unit{{ r.need.required_units|pluralize }}</p>
+        <p class="muted">Urgency: <strong class="urgency-tag {{ r.need.urgency|lower }}">{{ r.need.urgency }}</strong> · {{ r.created_at|date:'d M Y, h:i A' }}</p>
+        {% else %}
+        <p class="muted">{{ r.requester.city }} · {{ r.created_at|date:'d M Y, h:i A' }}</p>
+        {% endif %}
+        {% if r.message %}<p>{{ r.message }}</p>{% endif %}
+        {% if r.status == 'Completed' and r.donation_date %}<p class="muted">Donation recorded on {{ r.donation_date|date:'d M Y' }}.</p>{% endif %}
+        {% if r.status == 'Cancelled' and r.need and r.need.status == 'Expired' %}<p class="muted">This request expired before it was answered, so it is closed.</p>{% elif r.status == 'Cancelled' and r.cancelled_by == 'requester' %}<p class="muted">Blood is already arranged. Thank you for your acceptance — you are available for blood donation.</p>{% elif r.status == 'Cancelled' and r.cancelled_by %}<p class="muted">Cancelled by {{ r.get_cancelled_by_display|lower }}.</p>{% endif %}
+      </div>
+
+      {% if r.status == 'Pending' %}
+      <div class="actions">
+        {% if has_active_accepted or unavailability_reason %}
+        <span class="muted">You cannot accept new requests right now.</span>
+        {% else %}
+        <form method="post" action="{% url 'donor_request_action' r.id 'accept' %}">{% csrf_token %}<button class="btn btn-primary" type="submit">Accept</button></form>
+        {% endif %}
+        <form method="post" action="{% url 'donor_request_action' r.id 'reject' %}">{% csrf_token %}<button class="btn btn-danger" type="submit">Reject</button></form>
+      </div>
+      {% elif r.status == 'Accepted' %}
+      <div class="actions">
+        <form method="post" action="{% url 'donor_request_action' r.id 'cancel' %}">{% csrf_token %}<button class="btn btn-danger" type="submit">Cancel my acceptance</button></form>
+      </div>
+      {% endif %}
+    </div>
+    {% endfor %}
+    {% else %}
+    <div class="card empty"><div class="empty-icon">🩸</div><h3>No requests yet</h3><p>New requests matching your donor profile will appear here.</p></div>
+    {% endif %}
+  </div>
+</main>
+{% endblock %}
