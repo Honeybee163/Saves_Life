@@ -928,7 +928,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .btn-lg { padding: 16px 28px; font-size: 16px; gap: 10px; min-height: 52px; }
 
 .nav-spacer { flex: 1; }
-.nav-links { flex: 1; justify-content: flex-end; }
+.nav-links { justify-content: flex-end; }
+@media (min-width: 901px) { .nav-links { flex: 1; } }
 .nav-links a.btn { padding: 9px 22px; }
 .nav-links a.btn-solid { color: #fff; }
 .nav-links a.btn-solid:hover { background: linear-gradient(135deg, var(--red), var(--red-dark)); color: #fff; }
@@ -1041,3 +1042,33 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 .home-art img { width: 100%; max-width: 480px; height: auto; display: block; margin: 0 auto; mix-blend-mode: multiply; }
 .home-wave, .home-tag { display: none; }
+
+
+/* =====================================================
+   MOBILE NAVBAR FIX (keep this block LAST in the file)
+   Logo + menu button on row 1, links full-width on row 2.
+   ===================================================== */
+@media (max-width: 900px) {
+  .nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+  .nav .brand { flex: 0 1 auto; }
+  .nav .nav-toggle { flex: 0 0 auto; margin-left: auto; }
+  .nav .nav-links {
+    display: none;
+    flex: 0 0 100%;
+    width: 100%;
+    order: 3;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 4px;
+    padding: 10px 0 8px;
+    margin-top: 8px;
+    border-top: 1px solid var(--line);
+  }
+  .nav.open .nav-links { display: flex; }
+  .nav .nav-links a:not(.btn) { display: block; width: 100%; padding: 13px 14px; font-size: 15px; white-space: normal; }
+  .nav .nav-links .nav-form { width: 100%; }
+  .nav .nav-links .btn,
+  .nav .nav-links .nav-form .btn { display: flex; width: 100%; justify-content: center; margin-top: 6px; }
+  .nav .nav-spacer { display: none; }
+}
