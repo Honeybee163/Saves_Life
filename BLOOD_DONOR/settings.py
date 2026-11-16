@@ -267,6 +267,20 @@ OTP_RESEND_SECONDS = 60
 # (keeps one verified email from spamming every donor).
 ATTENDANT_MAX_ACTIVE_NEEDS = 3
 
+# ---------------------------------------------------------------------------
+# Browser push notifications (phone notifications next to the emails).
+# Generate a key pair once with:  python manage.py generate_vapid_keys
+# then add the three values to .env AND Vercel -> Environment Variables.
+# Without the keys the feature is simply switched off (emails keep working).
+# ---------------------------------------------------------------------------
+VAPID_PUBLIC_KEY = os.environ.get("VAPID_PUBLIC_KEY", "").strip()
+# Vercel keeps multi-line values awkward, so the private key is stored as one
+# line (base64url, no PEM headers) - see generate_vapid_keys.
+VAPID_PRIVATE_KEY = os.environ.get("VAPID_PRIVATE_KEY", "").strip()
+VAPID_CLAIM_EMAIL = os.environ.get("VAPID_CLAIM_EMAIL", "") or "mailto:" + (EMAIL_HOST_USER or "admin@bloodconnect.local")
+if not VAPID_CLAIM_EMAIL.startswith(("mailto:", "https://")):
+    VAPID_CLAIM_EMAIL = "mailto:" + VAPID_CLAIM_EMAIL
+
 # Public base URL used for links inside emails (optional), e.g. https://bloodconnect.vercel.app
 SITE_URL = os.environ.get("SITE_URL", "").rstrip("/")
 

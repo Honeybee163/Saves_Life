@@ -114,6 +114,9 @@ def check_otp(requester, submitted):
     )
     if requester.verification_status == "Approved":
         return True, "Email verified."
+    # The attendant is now ready for the admin to review their document.
+    from .notifications import notify_staff_new_requester
+    notify_staff_new_requester(requester)
     return True, (
         "Email verified. Our team will now check your hospital document - "
         "you will get an email once it is approved."

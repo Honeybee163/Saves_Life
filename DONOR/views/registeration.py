@@ -110,6 +110,11 @@ def register_requester(request):
                 return redirect("verify_email")
 
 
+            # Hospitals / blood banks / NGOs are ready for review right away
+            # (attendants are announced once their email code is confirmed).
+            from .notifications import notify_staff_new_requester
+            notify_staff_new_requester(requester)
+
             messages.success(
                 request,
                 "Your registration has been submitted successfully and is "

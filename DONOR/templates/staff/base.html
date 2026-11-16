@@ -46,11 +46,12 @@ a.stat{text-decoration:none;display:block}a.stat:hover{border-color:var(--red)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.dl{display:grid;grid-template-columns:140px 1fr;gap:10px 14px;font-size:14px}.dl dt{color:var(--muted)}.dl dd{margin:0}
 .card h2{font-size:16px;margin:0 0 14px}.proof{max-width:100%;border-radius:12px;border:1px solid var(--line);margin-top:12px}
 textarea{width:100%;min-height:80px;padding:10px;border:1px solid #d9cccf;border-radius:10px;font:inherit;font-size:14px}
+#pushToggle[hidden]{display:none}
 .back{display:inline-block;margin-bottom:14px;color:var(--muted);text-decoration:none;font-size:13px}
 @media(max-width:820px){body{flex-direction:column}.side{width:100%;flex:none;height:auto;position:static;flex-direction:row;flex-wrap:wrap;padding:12px}.side .brand{padding:6px 10px}.side .grow,.side .who{display:none}.grid2{grid-template-columns:1fr}}
 </style>
 </head>
-<body>
+<body data-push-audience="staff">
 <aside class="side">
   <a class="brand" href="{% url 'staff_dashboard' %}">🩸 BLOOD CONNECT<br><small style="font-weight:500;color:var(--muted)">Staff panel</small></a>
   <a class="nav {% if active == 'dashboard' %}on{% endif %}" href="{% url 'staff_dashboard' %}">Dashboard</a>
@@ -61,6 +62,7 @@ textarea{width:100%;min-height:80px;padding:10px;border:1px solid #d9cccf;border
   <a class="nav {% if active == 'analytics' %}on{% endif %}" href="{% url 'staff_analytics' %}">Analytics</a>
   <div class="grow"></div>
   <div class="who">Signed in as {{ request.user.get_username }}</div>
+  <button type="button" id="pushToggle" class="btn" data-state="hidden" hidden style="margin:0 0 6px">🔔 Enable notifications</button>
   <a class="nav" href="{% url 'index' %}">← Public site</a>
   <a class="nav" href="{{ admin_url }}">Django admin</a>
   <form method="post" action="{% url 'staff_logout' %}">{% csrf_token %}<button class="btn" style="width:100%;margin-top:6px" type="submit">Log out</button></form>
@@ -69,5 +71,6 @@ textarea{width:100%;min-height:80px;padding:10px;border:1px solid #d9cccf;border
   {% if messages %}<div class="msgs">{% for message in messages %}<div class="m {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
   {% block content %}{% endblock %}
 </main>
+{% if request.user.is_staff %}<script src="{% static 'DONOR/push.js' %}" defer></script>{% endif %}
 </body>
 </html>

@@ -6,6 +6,35 @@ from django.core.mail import send_mail
 logger = logging.getLogger(__name__)
 
 
+# ---------------------------------------------------------------------------
+# Phone / browser push notifications. Every email below also triggers a push
+# (see views/push.py) for people who pressed "Enable notifications". The push
+# helpers never raise, so they can never break the email or the page.
+# ---------------------------------------------------------------------------
+def _push_donor(donor, title, body, **kwargs):
+    from .push import push_to_donor
+    return push_to_donor(donor, title, body, **kwargs)
+
+
+def _push_requester(requester, title, body, url=None, **kwargs):
+    from .push import push_to_requester
+    url = url or (f"/my-requests/{requester.id}/" if requester.is_approved else "/requester-verification/")
+    return push_to_requester(requester, title, body, url=url, **kwargs)
+
+
+# Tells every staff member who enabled notifications that a requester is
+# waiting for verification.
+def notify_staff_new_requester(requester):
+    from .push import push_to_staff
+    kind = requester.get_requester_type_display()
+    push_to_staff(
+        "New requester waiting for approval",
+        f"{requester.hospital_name} ({kind}, {requester.city}) needs verification.",
+        url=f"/staff/requesters/{requester.id}/",
+        tag=f"requester-{requester.id}",
+    )
+
+
 
 
 
@@ -27,10 +56,20 @@ def notify_donor_new_request(donor, requester, need):
     the user does not see an error page.
     """
 
+    critical = need.urgency == "Critical"
+
+    _push_donor(
+        donor,
+        f"{'CRITICAL: ' if critical else ''}{need.required_blood_group} blood needed",
+        f"{requester.hospital_name}, {requester.city} - {need.required_units} unit(s). "
+        f"Tap to accept or reject.",
+        url="/donor-dashboard/",
+        tag=f"need-{need.id}",
+        urgent=critical,
+    )
+
     if not donor.email:
         return
-
-    critical = need.urgency == "Critical"
 
     subject = (
         f"{'[CRITICAL] ' if critical else ''}Blood Connect: New "
@@ -96,6 +135,12 @@ def _site_link(path):
 # Returns True only when the email was really handed to the mail backend, so
 # callers can keep the reminder "due" and retry later if SMTP was down.
 def send_cooldown_reminder(donor):
+    _push_donor(
+        donor,
+        "You can donate blood again",
+        "Your 2-month rest period is over. You will receive matching requests again.",
+        tag="cooldown-over",
+    )
     if not donor.email:
         return False
     link = _site_link("/donor-dashboard/")
@@ -169,6 +214,13 @@ def send_requester_otp(requester, code, valid_minutes):
 # Tells the requester that nobody accepted in time and the request has closed.
 def notify_requester_need_expired(need):
     requester = need.requester
+    _push_requester(
+        requester,
+        f"Your {need.required_blood_group} blood request expired",
+        "No donor accepted in time. Please create a new request if you still need blood.",
+        url=f"/requester/{requester.id}/new-request/",
+        tag=f"need-{need.id}",
+    )
     if not requester.email:
         return
     link = _site_link(f"/requester/{requester.id}/new-request/")
@@ -208,6 +260,13 @@ def notify_requester_need_expired(need):
 # Sends an email to the requester informing them whether
 # their registration was approved or rejected by an admin.
 def notify_requester_verification(requester, approved):
+    _push_requester(
+        requester,
+        "Account approved" if approved else "Registration not approved",
+        "You can now create blood requests." if approved
+        else "Open Blood Connect to see the reason.",
+        tag="verification",
+    )
     if not requester.email:
         return
 
@@ -265,6 +324,12 @@ def notify_requester_verification(requester, approved):
 # had accepted: blood is already arranged, thank the donor, and tell them
 # they are available for donation again.
 def notify_donor_request_cancelled_by_requester(donor, requester, need):
+    _push_donor(
+        donor,
+        "Blood is already arranged - thank you",
+        f"{requester.hospital_name} cancelled the request you accepted.",
+        tag=f"need-{need.id}" if need else None,
+    )
     if not donor.email:
         return
 
@@ -312,6 +377,14 @@ def notify_donor_request_cancelled_by_requester(donor, requester, need):
 # Sends an email to a donor after the requester confirmed that the donation
 # happened: thank them and tell them they are unavailable for 2 months.
 def notify_donor_donation_recorded(donor, requester, donation_date, available_from):
+    _push_donor(
+        donor,
+        "Thank you for donating blood",
+        f"{requester.hospital_name} confirmed your donation. "
+        f"You can donate again from {available_from:%d %b %Y}.",
+        url="/donor-history/",
+        tag="donation-recorded",
+    )
     if not donor.email:
         return
 

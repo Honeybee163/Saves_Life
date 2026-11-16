@@ -404,3 +404,45 @@ class BloodRequest(models.Model):
 
     def __str__(self):
         return f'{self.requester} -> {self.donor} ({self.status})'
+
+
+class PushSubscription(models.Model):
+    """
+    One browser/phone that allowed notifications (Web Push).
+
+    A subscription belongs to exactly one account at a time: a donor, a
+    requester or a staff (admin) user. `endpoint` is unique per browser, so if
+    somebody else logs in on the same phone the row simply moves to them.
+    """
+    AUDIENCE_CHOICES = (
+        ('donor', 'Donor'),
+        ('requester', 'Requester'),
+        ('staff', 'Staff'),
+    )
+    audience = models.CharField(max_length=10, choices=AUDIENCE_CHOICES)
+    donor = models.ForeignKey(Doner, null=True, blank=True, on_delete=models.CASCADE, related_name='push_subscriptions')
+    requester = models.ForeignKey(Requester, null=True, blank=True, on_delete=models.CASCADE, related_name='push_subscriptions')
+    user = models.ForeignKey(settings.AUTH_USER_MODEL, null=True, blank=True, on_delete=models.CASCADE, related_name='push_subscriptions')
+
+    endpoint = models.TextField()
+    # SHA-256 of the endpoint: a fixed-length column that can carry the UNIQUE
+    # constraint (endpoints are long URLs).
+    endpoint_hash = models.CharField(max_length=64, unique=True)
+    p256dh = models.CharField(max_length=255)
+    auth = models.CharField(max_length=255)
+    user_agent = models.CharField(max_length=255, blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at']
+
+    def __str__(self):
+        owner = self.donor or self.requester or self.user
+        return f'{self.audience} push subscription ({owner})'
+
+    @property
+    def subscription_info(self):
+        return {
+            'endpoint': self.endpoint,
+            'keys': {'p256dh': self.p256dh, 'auth': self.auth},
+        }

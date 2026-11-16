@@ -58,6 +58,10 @@
 
         <span class="nav-spacer"></span>
 
+        {% if request.session.donor_id or request.session.requester_id or request.user.is_staff %}
+          <button type="button" id="pushToggle" class="btn btn-outline btn-sm" data-state="hidden" hidden>🔔 Enable notifications</button>
+        {% endif %}
+
         {% if request.session.donor_id or request.session.requester_id %}
           <form method="post" action="{% url 'logout' %}" class="nav-form">
             {% csrf_token %}
@@ -114,6 +118,10 @@
       headers: {"X-CSRFToken": "{{ csrf_token }}"}
     }).catch(function () {});
   </script>
+  {% endif %}
+
+  {% if request.session.donor_id or request.session.requester_id or request.user.is_staff %}
+    <script src="{% static 'DONOR/push.js' %}" defer></script>
   {% endif %}
 
   <script>

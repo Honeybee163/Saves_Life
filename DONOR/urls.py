@@ -5,6 +5,7 @@ from django.templatetags.static import static as static_url
 from .views.staff import download_requester_proof
 from .views.location import refresh_location
 from .views.tiles import map_tile
+from .views.push import push_public_key, push_subscribe, push_unsubscribe, service_worker
 
 from django.shortcuts import redirect
 from django.templatetags.static import static as static_url
@@ -16,6 +17,10 @@ def favicon(request):
 
 urlpatterns = [
     path('favicon.ico', favicon, name='favicon'),
+    path('sw.js', service_worker, name='service_worker'),
+    path('push/public-key/', push_public_key, name='push_public_key'),
+    path('push/subscribe/', push_subscribe, name='push_subscribe'),
+    path('push/unsubscribe/', push_unsubscribe, name='push_unsubscribe'),
     path('location/refresh/', refresh_location, name='refresh_location'),
     path('map-tiles/<int:z>/<int:x>/<int:y>.png', map_tile, name='map_tile'),
     path('', views.index, name='index'),

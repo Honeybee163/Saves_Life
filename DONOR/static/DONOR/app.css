@@ -1072,3 +1072,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .nav .nav-links .nav-form .btn { display: flex; width: 100%; justify-content: center; margin-top: 6px; }
   .nav .nav-spacer { display: none; }
 }
+
+/* "Enable notifications" button: the [hidden] attribute must beat .btn display */
+#pushToggle[hidden] { display: none; }
