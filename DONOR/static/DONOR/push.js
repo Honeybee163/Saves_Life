@@ -28,6 +28,16 @@
     return out;
   }
 
+  // Shown when something fails, so the real reason is visible on the phone.
+  function diag() {
+    var standalone = window.matchMedia && window.matchMedia("(display-mode: standalone)").matches;
+    return "permission=" + Notification.permission +
+      ", https=" + window.isSecureContext +
+      ", serviceWorker=" + ("serviceWorker" in navigator) +
+      ", push=" + ("PushManager" in window) +
+      ", installedApp=" + !!standalone;
+  }
+
   function setUi(state, text) {
     if (!btn) return;
     btn.setAttribute("data-state", state);
@@ -65,7 +75,8 @@
     loadKey().then(function (cfg) {
       if (!cfg.enabled) throw new Error("not-configured");
       return Notification.requestPermission().then(function (perm) {
-        if (perm !== "granted") throw new Error("denied");
+        if (perm === "denied") throw new Error("denied");
+        if (perm !== "granted") throw new Error("dismissed");   // prompt closed without choosing
         return getRegistration();
       }).then(function (reg) { return subscribe(reg, cfg.publicKey); })
         .then(sendToServer)
@@ -73,7 +84,10 @@
     }).catch(function (err) {
       if (err.message === "denied") setUi("blocked", "🔕 Blocked in browser settings");
       else if (err.message === "not-configured") setUi("hidden", "");
-      else setUi("off", "🔔 Enable notifications");
+      else {
+        setUi("off", "🔔 Enable notifications");
+        if (err.message !== "dismissed") alert("Could not enable notifications (" + err.message + ").\n" + diag());
+      }
     });
   }
 
@@ -126,7 +140,10 @@
       var state = btn.getAttribute("data-state");
       if (state === "on") disable();
       else if (state === "off") enable();
-      else if (state === "blocked") alert("Notifications are blocked for this site. Allow them from your browser's site settings, then reload.");
+      else if (state === "blocked") alert(
+        "The browser reports notifications as blocked for this site.\n\n" + diag() + "\n\n" +
+        "Check: (1) Android Settings > Apps > Chrome > Notifications is ON (and the 'Sites' category), " +
+        "(2) this is not an Incognito tab, (3) the site is opened in Chrome itself, not inside WhatsApp/Instagram.");
     });
   }
 
